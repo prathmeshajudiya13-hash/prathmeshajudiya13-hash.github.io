@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>मेरा वेब ऐप — टास्क और नोट्स</title>
+  <title>PiB2B TradeHub — Global Pi B2B Marketplace</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --card: #111a2e;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #facc15;
-      --border: rgba(255, 255, 255, 0.1);
+      --pi: #facc15;
+      --pi-dark: #eab308;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 14px;
     }
 
     * {
@@ -23,290 +29,1112 @@
     }
 
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 42%);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 14px 40px;
+      padding-bottom: 50px;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 14px;
     }
 
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 14px 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--pi);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--pi), #f59e0b);
+      color: #0b0f1a;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
       font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input, textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--pi);
     }
 
     .badge {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.15);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .badge-live {
+      background: rgba(34, 197, 94, 0.14);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .badge-kyc {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge-tier-top {
+      background: rgba(250, 204, 21, 0.18);
+      color: var(--pi);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+    }
+
+    .badge-tier-mid {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-tier-std {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 1.4rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .policy-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--pi);
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
       white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--pi);
+      color: #0b0f1a;
+      border-color: var(--pi);
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
     }
 
-    h1 {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-      color: var(--accent);
-    }
-
-    h2 {
-      font-size: 1.05rem;
-    }
-
-    p {
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 0.95rem;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    input[type="text"] {
-      flex: 1;
-      min-width: 0;
-      background: var(--card-2);
+    .card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 0.95rem;
-      outline: none;
     }
 
-    input[type="text"]:focus {
-      border-color: var(--accent);
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
     }
 
-    button {
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn {
       border: none;
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.92rem;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-pi {
+      background: var(--pi);
+      color: #0b0f1a;
+    }
+
+    .btn-accent {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .error-box {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
       font-weight: 600;
+    }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       cursor: pointer;
     }
 
-    .btn-add {
-      background: var(--accent);
-      color: #0f172a;
+    .tier-card.selected {
+      border-color: var(--pi);
+      box-shadow: 0 0 0 1px var(--pi) inset;
     }
 
-    .btn-clear {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      padding: 7px 10px;
+    .tier-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--pi);
+      margin-top: 4px;
     }
 
-    .list-header {
+    .filter-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    ul {
-      list-style: none;
+    .filter-bar input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    li {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.92rem;
     }
 
-    .item-text {
-      word-break: break-word;
+    .product-card.tier-top {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.08), var(--surface) 45%);
     }
 
-    .done {
-      text-decoration: line-through;
+    .product-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .product-meta {
+      font-size: 0.82rem;
       color: var(--muted);
+      line-height: 1.45;
     }
 
-    .item-actions {
+    .price-row {
       display: flex;
-      gap: 6px;
-      flex-shrink: 0;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
     }
 
-    .mini-btn {
-      padding: 5px 8px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
+    .price-tag {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--pi);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
       color: var(--text);
+      border: 1px solid var(--pi);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      z-index: 50;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
     }
 
-    .empty {
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
       color: var(--muted);
-      font-size: 0.88rem;
-      padding: 6px 0;
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">मेरा वेब ऐप</div>
-      <div class="badge">● लाइव</div>
-    </div>
-
-    <div class="card">
-      <h1>टास्क और नोट्स वर्कस्पेस</h1>
-      <p>यहाँ अपने काम या नोट्स जोड़ें। जो भी आइटम आप जोड़ेंगे, वह आपके ब्राउज़र के लोकल स्टोरेज में अपने आप सेव रहेगा।</p>
-    </div>
-
-    <div class="card">
-      <div class="list-header">
-        <h2>मेरी सूची</h2>
-        <button class="btn-clear" id="clear-btn" type="button">सब हटाएं</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">π</div>
+        <span>PiB2B TradeHub</span>
       </div>
-      <p>नया नोट या टास्क लिखकर "जोड़ें" दबाएं।</p>
-
-      <form class="row" id="task-form">
-        <input
-          type="text"
-          id="task-input"
-          placeholder="यहाँ कुछ लिखें..."
-          required
-        />
-        <button class="btn-add" type="submit">जोड़ें</button>
-      </form>
-
-      <ul id="task-list"></ul>
+      <div class="top-actions">
+        <span class="badge badge-live" id="status-badge">● Live</span>
+        <select id="lang-select" aria-label="Language">
+          <option value="hi">हिन्दी (HI)</option>
+          <option value="en">English (EN)</option>
+          <option value="gu">ગુજરાતી (GU)</option>
+          <option value="mr">मराठी (MR)</option>
+        </select>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="t-hero-title">ग्लोबल Pi B2B मार्केटप्लेस</h1>
+      <p id="t-hero-sub">KYC वेरिफ़ाइड कंपनियाँ और विक्रेता एक ही रजिस्टर से कई प्रोडक्ट लिस्ट करें — पेज के ऊपर (Top Spotlight) अधिक रीच और नीचे कम Pi शुल्क।</p>
+      <div class="policy-banner" id="t-policy-banner">
+        🚫 Strict Policy: Non-veg, animal-derived products (meat, leather, wool, silk, bone, horn, seafood, eggs) & hunting/wildlife items are strictly prohibited and auto-blocked.
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-products">0</div>
+          <div class="stat-lbl" id="t-stat-prod">कुल प्रोडक्ट</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-sellers">0</div>
+          <div class="stat-lbl" id="t-stat-sell">KYC सेलर</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-fees">0 π</div>
+          <div class="stat-lbl" id="t-stat-fee">कुल लिस्टिंग शुल्क</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-rfq">0</div>
+          <div class="stat-lbl" id="t-stat-rfq">RFQ / इंक्वायरी</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="market" id="t-tab-market">मार्केटप्लेस</button>
+      <button class="tab-btn" data-tab="seller" id="t-tab-seller">KYC व प्रोडक्ट रजिस्टर</button>
+      <button class="tab-btn" data-tab="export" id="t-tab-export">कैटेगरी एक्सपोर्ट</button>
+      <button class="tab-btn" data-tab="rfq" id="t-tab-rfq">इंक्वायरी (RFQ)</button>
+    </div>
+
+    <!-- MARKETPLACE TAB -->
+    <section id="tab-market">
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="प्रोडक्ट या कंपनी खोजें..." />
+        <select id="filter-category">
+          <option value="ALL">सभी कैटेगरी</option>
+        </select>
+        <select id="filter-tier">
+          <option value="ALL">सभी टियर</option>
+          <option value="top">Top Spotlight (15 π)</option>
+          <option value="mid">Mid Showcase (8 π)</option>
+          <option value="std">Standard Catalog (3 π)</option>
+        </select>
+      </div>
+      <div class="product-grid" id="product-list"></div>
+    </section>
+
+    <!-- SELLER REGISTER TAB -->
+    <section id="tab-seller" class="hidden">
+      <div class="card">
+        <h2 id="t-kyc-title">1. कंपनी / व्यक्ति KYC रजिस्टर</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label id="t-lbl-company">कंपनी या विक्रेता का नाम</label>
+            <input type="text" id="seller-company" placeholder="उदा. Patel Agro Exports" />
+          </div>
+          <div class="field">
+            <label id="t-lbl-piuser">Pi यूज़रनेम / वॉलेट</label>
+            <input type="text" id="seller-pi" placeholder="@username" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label id="t-lbl-city">शहर / राज्य / देश</label>
+            <input type="text" id="seller-location" placeholder="Gujarat, India" />
+          </div>
+          <div class="field">
+            <label id="t-lbl-kyc">KYC स्थिति</label>
+            <select id="seller-kyc">
+              <option value="verified">✅ Pi KYC Verified</option>
+              <option value="pending">⏳ Verification Pending</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-accent" type="button" id="btn-save-seller">KYC प्रोफ़ाइल सेव करें</button>
+      </div>
+
+      <div class="card">
+        <h2 id="t-add-title">2. नया प्रोडक्ट लिस्ट करें (हर प्रोडक्ट पर अलग Pi चार्ज)</h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;" id="t-tier-note">
+          पेज के ऊपर रहने के लिए अधिक Pi शुल्क और नीचे की पोज़िशन के लिए कम Pi शुल्क लागू होता है।
+        </p>
+
+        <div id="listing-error" class="error-box hidden"></div>
+
+        <div class="tiers" id="tier-selector">
+          <div class="tier-card selected" data-tier="top" data-fee="15">
+            <span class="badge badge-tier-top">TOP SPOTLIGHT</span>
+            <div class="tier-price">15 π / प्रोडक्ट</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">पेज के सबसे ऊपर प्राथमिकता</div>
+          </div>
+          <div class="tier-card" data-tier="mid" data-fee="8">
+            <span class="badge badge-tier-mid">MID SHOWCASE</span>
+            <div class="tier-price">8 π / प्रोडक्ट</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">मध्य सेक्शन में विज़िबिलिटी</div>
+          </div>
+          <div class="tier-card" data-tier="std" data-fee="3">
+            <span class="badge badge-tier-std">STANDARD CATALOG</span>
+            <div class="tier-price">3 π / प्रोडक्ट</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">नीचे की कैटेगरी लिस्टिंग</div>
+          </div>
+        </div>
+
+        <form id="product-form">
+          <div class="grid-2">
+            <div class="field">
+              <label id="t-lbl-pname">प्रोडक्ट का नाम *</label>
+              <input type="text" id="prod-name" required placeholder="उदा. Organic Cotton Yarn" />
+            </div>
+            <div class="field">
+              <label id="t-lbl-pcat">कैटेगरी *</label>
+              <select id="prod-category" required></select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label id="t-lbl-pprice">यूनिट कीमत (Pi में) *</label>
+              <input type="number" step="0.01" min="0.01" id="prod-price" required placeholder="2.5" />
+            </div>
+            <div class="field">
+              <label id="t-lbl-pmoq">न्यूनतम ऑर्डर (MOQ) *</label>
+              <input type="text" id="prod-moq" required placeholder="100 Units / 1 Ton" />
+            </div>
+          </div>
+          <div class="field">
+            <label id="t-lbl-pdesc">छोटा विवरण</label>
+            <textarea id="prod-desc" rows="2" placeholder="क्वालिटी, पैकेजिंग और डिलीवरी जानकारी..."></textarea>
+          </div>
+          <button class="btn btn-pi" type="submit" id="btn-submit-prod">Pi शुल्क (15 π) भुगतान कर लिस्ट करें</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- EXPORT TAB -->
+    <section id="tab-export" class="hidden">
+      <div class="card">
+        <h2 id="t-exp-title">कैटेगरी-वार डेटा एक्सपोर्ट (CSV / JSON)</h2>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;" id="t-exp-sub">
+          किसी भी B2B कैटेगरी के सभी प्रोडक्ट या पूरे मार्केटप्लेस का डेटा एक क्लिक में एक्सपोर्ट करें।
+        </p>
+        <div class="grid-2">
+          <div class="field">
+            <label>एक्सपोर्ट कैटेगरी चुनें</label>
+            <select id="export-category">
+              <option value="ALL">सभी कैटेगरी</option>
+            </select>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-pi" type="button" id="btn-export-csv">CSV (Excel) डाउनलोड</button>
+              <button class="btn btn-accent" type="button" id="btn-export-json">JSON डाउनलोड</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RFQ TAB -->
+    <section id="tab-rfq" class="hidden">
+      <div class="card">
+        <h2 id="t-rfq-title">प्राप्त इंक्वायरी / RFQ सूची</h2>
+        <div id="rfq-list" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      PiB2B TradeHub • Static Demo on GitHub Pages (localStorage) • Live Pi Blockchain Payments require Pi SDK Backend Verification
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = "github_pages_tasks_notes_v1";
-    const taskForm = document.getElementById("task-form");
-    const taskInput = document.getElementById("task-input");
-    const taskList = document.getElementById("task-list");
-    const clearBtn = document.getElementById("clear-btn");
+    const CATEGORIES = [
+      "Agriculture & Agro",
+      "Textiles & Apparel",
+      "Electronics & Hardware",
+      "Chemicals & Plastics",
+      "Machinery & Tools",
+      "Packaging & Raw Materials",
+      "Food & Beverages",
+      "Construction & Metals",
+      "FMCG & Consumer Goods",
+      "Services & Logistics"
+    ];
 
-    function getTasks() {
+    // Strict Non-Veg, Animal & Hunting / Wildlife Blocklist
+    const BLOCKED_TERMS = [
+      // English Non-Veg & Meat
+      "non-veg", "nonveg", "non veg", "meat", "beef", "pork", "chicken", "mutton", "lamb",
+      "venison", "goat meat", "buffalo meat", "poultry", "bacon", "ham", "sausage", "salami",
+      "steak", "brisket", "jerky", "offal", "tripe", "organ meat", "liver", "kidney",
+      "seafood", "fish", "prawn", "prawns", "shrimp", "crab", "lobster", "squid", "octopus",
+      "oyster", "clam", "mussel", "salmon", "tuna", "egg", "eggs",
+      // Animal Products & Derived Materials
+      "animal", "animals", "leather", "hide", "hides", "skin", "skins", "fur", "furs",
+      "wool", "woolen", "silk", "cashmere", "angora", "mohair", "ivory", "horn", "horns",
+      "antler", "antlers", "bone", "bones", "tallow", "lard", "gelatin", "gelatine",
+      "beeswax", "honey", "feather", "feathers", "down", "shell", "shells", "coral",
+      "cattle", "cow", "bull", "calf", "pig", "swine", "boar", "sheep", "ram", "ewe",
+      "goat", "buffalo", "camel", "horse", "deer", "stag", "rabbit", "duck", "goose", "turkey",
+      // Hunting, Poaching & Trapping
+      "hunt", "hunting", "hunter", "poach", "poaching", "poacher", "trap", "trapping",
+      "snare", "wildlife", "wild animal", "exotic animal", "trophy", "game meat", "bushmeat",
+      // Hindi / Hinglish / Gujarati / Marathi terms
+      "नॉनवेज", "नॉन-वेज", "मांस", "मटन", "चिकन", "मछली", "अंडा", "अंडे", "चमड़ा", "खाल",
+      "ऊन", "रेशम", "शिकार", "शिकारी", "पशु", "जानवर", "हड्डी", "सींग", "हाथीदांत",
+      "मांसल", "कसाई", "बकरे का मांस", "सूअर", "गोमांस",
+      "non veg", "shikari", "shikar", "machli", "anda", "chamda", "oon", "resham",
+      "માછલી", "ઈંડું", "ઈંડા", "ચામડું", "ઊન", "શિકાર", "પશુ", "પ્રાણી",
+      "मटण", "कोंबडी", "मासे", "अंडी", "चामडे", "लोकरी", "शिकार", "प्राणी"
+    ];
+
+    const SAFE_EXCEPTIONS = [
+      "coconut milk", "soy milk", "almond milk", "oat milk", "cashew milk", "rice milk",
+      "peanut", "groundnut", "vegan leather", "synthetic leather", "pu leather", "artificial leather",
+      "cotton", "linen", "jute", "hemp", "bamboo", "polyester", "nylon", "viscose", "rayon",
+      "milk thistle", "eggplant", "aubergine", "passionfruit", "dragonfruit", "starfruit",
+      "shark fin soup substitute", "plant-based"
+    ];
+
+    function findBlockedItem(text) {
+      let normalized = String(text || "").toLowerCase();
+      for (const safe of SAFE_EXCEPTIONS) {
+        normalized = normalized.split(safe).join(" ");
+      }
+      const tokens = normalized.replace(/[^a-z0-9\u0900-\u097f\u0a80-\u0aff\s-]/gi, " ").split(/\s+/).filter(Boolean);
+      const compact = tokens.join(" ");
+
+      for (const term of BLOCKED_TERMS) {
+        const cleanTerm = term.toLowerCase().trim();
+        if (!cleanTerm) continue;
+        if (cleanTerm.includes(" ")) {
+          if (compact.includes(cleanTerm)) return term;
+        } else {
+          if (tokens.includes(cleanTerm) || tokens.some(tk => tk.startsWith(cleanTerm) && tk.length <= cleanTerm.length + 3)) {
+            return term;
+          }
+        }
+      }
+      return null;
+    }
+
+    const I18N = {
+      hi: {
+        heroTitle: "ग्लोबल Pi B2B मार्केटप्लेस",
+        heroSub: "KYC वेरिफ़ाइड कंपनियाँ और विक्रेता एक ही रजिस्टर से कई प्रोडक्ट लिस्ट करें — पेज के ऊपर (Top Spotlight) अधिक रीच और नीचे कम Pi शुल्क।",
+        policyBanner: "🚫 सख़्त नियम: नॉनवेज, एनिमल/पशु उत्पाद (मीट, लेदर, ऊन, रेशम, हड्डी, सींग, सीफ़ूड, अंडे) और शिकार से जुड़ी चीज़ें सख़्त मना हैं और अपने आप ब्लॉक हो जाएंगी।",
+        blockedError: (term) => `❌ एरर: "${term}" से जुड़ी नॉनवेज, एनिमल या शिकार की चीज़ें इस प्लेटफ़ॉर्म पर अपलोड या इंपोर्ट-एक्सपोर्ट नहीं की जा सकतीं। लिस्टिंग ब्लॉक कर दी गई है।`,
+        statProd: "कुल प्रोडक्ट",
+        statSell: "KYC सेलर",
+        statFee: "कुल लिस्टिंग शुल्क",
+        statRfq: "RFQ / इंक्वायरी",
+        tabMarket: "मार्केटप्लेस",
+        tabSeller: "KYC व प्रोडक्ट रजिस्टर",
+        tabExport: "कैटेगरी एक्सपोर्ट",
+        tabRfq: "इंक्वायरी (RFQ)",
+        searchPlaceholder: "प्रोडक्ट या कंपनी खोजें...",
+        allCat: "सभी कैटेगरी",
+        allTier: "सभी टियर",
+        quoteBtn: "RFQ / कोटेशन मांगें",
+        deleteBtn: "हटाएं"
+      },
+      en: {
+        heroTitle: "Global Pi B2B Marketplace",
+        heroSub: "KYC-verified companies & individuals list multiple products from one register — Top Spotlight costs more Pi, lower placements cost less.",
+        policyBanner: "🚫 Strict Policy: Non-veg, animal-derived products (meat, leather, wool, silk, bone, horn, seafood, eggs) & hunting/wildlife items are strictly prohibited and auto-blocked.",
+        blockedError: (term) => `❌ Error: Items related to "${term}" (non-veg, animal, or hunting) cannot be uploaded or traded on this platform. Listing blocked.`,
+        statProd: "Total Products",
+        statSell: "KYC Sellers",
+        statFee: "Listing Fees Paid",
+        statRfq: "RFQ Inquiries",
+        tabMarket: "Marketplace",
+        tabSeller: "KYC & Register",
+        tabExport: "Category Export",
+        tabRfq: "Inquiries (RFQ)",
+        searchPlaceholder: "Search product or company...",
+        allCat: "All Categories",
+        allTier: "All Tiers",
+        quoteBtn: "Request Quote",
+        deleteBtn: "Delete"
+      },
+      gu: {
+        heroTitle: "ગ્લોબલ Pi B2B માર્કેટપ્લેસ",
+        heroSub: "KYC વેરિફાઇડ કંપનીઓ અને વિક્રેતાઓ એક જ રજિસ્ટરમાંથી અનેક પ્રોડક્ટ લિસ્ટ કરે — ઉપરના સ્થાન માટે વધુ Pi ચાર્જ અને નીચે ઓછો ચાર્જ.",
+        policyBanner: "🚫 કડક નિયમ: નોનવેજ, પ્રાણીજન્ય ચીજો (માંસ, ચામડું, ઊન, રેશમ, હાડકાં, સીંગડા, સીફૂડ, ઈંડા) અને શિકાર સંબંધિત ચીજો સખત પ્રતિબંધિત છે અને આપમેળે બ્લોક થશે.",
+        blockedError: (term) => `❌ ભૂલ: "${term}" સંબંધિત નોનવેજ, પ્રાણી અથવા શિકારની વસ્તુઓ આ પ્લેટફોર્મ પર અપલોડ અથવા નિકાસ-આયાત થઈ શકતી નથી.`,
+        statProd: "કુલ પ્રોડક્ટ",
+        statSell: "KYC સેલર",
+        statFee: "કુલ લિસ્ટિંગ ફી",
+        statRfq: "RFQ / પૂછપરછ",
+        tabMarket: "માર્કેટપ્લેસ",
+        tabSeller: "KYC અને રજિસ્ટર",
+        tabExport: "કેટેગરી એક્સપોર્ટ",
+        tabRfq: "પૂછપરછ (RFQ)",
+        searchPlaceholder: "પ્રોડક્ટ અથવા કંપની શોધો...",
+        allCat: "બધી કેટેગરી",
+        allTier: "બધા ટિયર",
+        quoteBtn: "કોટેશન માંગો",
+        deleteBtn: "કાઢો"
+      },
+      mr: {
+        heroTitle: "ग्लोबल Pi B2B मार्केटप्लेस",
+        heroSub: "KYC व्हेरिफाईड कंपन्या एकाच रजिस्टरमधून अनेक प्रॉडक्ट लिस्ट करू शकतात — वरच्या स्थानासाठी जास्त Pi शुल्क आणि खाली कमी शुल्क.",
+        policyBanner: "🚫 कडक नियम: नॉनवेज, प्राणीजन्य उत्पादने (मांस, चामडे, लोकर, रेशीम, हाडे, शिंगे, सीफूड, अंडी) आणि शिकार संबंधित गोष्टी कठोरपणे प्रतिबंधित आहेत आणि आपोआप ब्लॉक होतील.",
+        blockedError: (term) => `❌ एरर: "${term}" संबंधित नॉनवेज, प्राणी किंवा शिकारच्या वस्तू या प्लॅटफॉर्मवर अपलोड किंवा आयात-निर्यात करता येणार नाहीत.`,
+        statProd: "एकूण प्रॉडक्ट्स",
+        statSell: "KYC सेलर्स",
+        statFee: "एकूण लिस्टिंग शुल्क",
+        statRfq: "RFQ / चौकशी",
+        tabMarket: "मार्केटप्लेस",
+        tabSeller: "KYC व रजिस्टर",
+        tabExport: "कॅटेगरी एक्सपोर्ट",
+        tabRfq: "चौकशी (RFQ)",
+        searchPlaceholder: "प्रॉडक्ट किंवा कंपनी शोधा...",
+        allCat: "सर्व कॅटेगरी",
+        allTier: "सर्व टियर",
+        quoteBtn: "कोटेशन मागा",
+        deleteBtn: "हटवा"
+      }
+    };
+
+    const STORE_KEY = "pib2b_tradehub_state_v1";
+    const TIER_FEES = { top: 15, mid: 8, std: 3 };
+    const TIER_ORDER = { top: 1, mid: 2, std: 3 };
+
+    const defaultState = {
+      seller: {
+        company: "Patel Agro Exports",
+        piUser: "@patel_exports",
+        location: "Gujarat, India",
+        kyc: "verified"
+      },
+      products: [
+        {
+          id: "p1",
+          name: "Organic Peanuts (Export Grade)",
+          category: "Agriculture & Agro",
+          price: 1.8,
+          moq: "5 Tons",
+          desc: "Sorted, moisture-tested bold peanuts ready for bulk export.",
+          tier: "top",
+          feePaid: 15,
+          company: "Patel Agro Exports",
+          piUser: "@patel_exports",
+          location: "Gujarat, India",
+          kyc: "verified"
+        },
+        {
+          id: "p2",
+          name: "Combed Organic Cotton Yarn 40s",
+          category: "Textiles & Apparel",
+          price: 3.2,
+          moq: "500 Kg",
+          desc: "High-strength plant-based cotton yarn for weaving mills.",
+          tier: "mid",
+          feePaid: 8,
+          company: "Surat Looms Pvt Ltd",
+          piUser: "@surat_looms",
+          location: "Surat, India",
+          kyc: "verified"
+        },
+        {
+          id: "p3",
+          name: "Corrugated Shipping Boxes",
+          category: "Packaging & Raw Materials",
+          price: 0.45,
+          moq: "1000 Units",
+          desc: "5-ply heavy duty export cartons with custom printing.",
+          tier: "std",
+          feePaid: 3,
+          company: "PackPro Industries",
+          piUser: "@packpro",
+          location: "Ahmedabad, India",
+          kyc: "verified"
+        }
+      ],
+      rfqs: []
+    };
+
+    function loadState() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return JSON.parse(raw);
       } catch {
-        return [];
+        return structuredClone(defaultState);
       }
     }
 
-    function setTasks(tasks) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
     }
 
-    function render() {
-      const tasks = getTasks();
-      taskList.innerHTML = "";
+    let state = loadState();
+    let selectedTier = "top";
+    let currentLang = detectBrowserLang();
 
-      if (!tasks.length) {
-        taskList.innerHTML = '<div class="empty">अभी कोई आइटम नहीं है।</div>';
-        return;
+    function detectBrowserLang() {
+      const bl = (navigator.language || "en").slice(0, 2).toLowerCase();
+      return I18N[bl] ? bl : "hi";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function setErrorBox(msg) {
+      const box = document.getElementById("listing-error");
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+      } else {
+        box.textContent = msg;
+        box.classList.remove("hidden");
       }
+    }
 
-      tasks.forEach((task, idx) => {
-        const li = document.createElement("li");
+    function populateCategorySelects() {
+      const prodCat = document.getElementById("prod-category");
+      const filterCat = document.getElementById("filter-category");
+      const exportCat = document.getElementById("export-category");
 
-        const span = document.createElement("span");
-        span.className = "item-text" + (task.done ? " done" : "");
-        span.textContent = task.text;
-
-        const actions = document.createElement("div");
-        actions.className = "item-actions";
-
-        const toggleBtn = document.createElement("button");
-        toggleBtn.type = "button";
-        toggleBtn.className = "mini-btn";
-        toggleBtn.textContent = task.done ? "वापस" : "पूरा";
-        toggleBtn.onclick = () => {
-          const updated = getTasks();
-          updated[idx].done = !updated[idx].done;
-          setTasks(updated);
-          render();
-        };
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "mini-btn";
-        delBtn.textContent = "हटाएं";
-        delBtn.onclick = () => {
-          const updated = getTasks().filter((_, i) => i !== idx);
-          setTasks(updated);
-          render();
-        };
-
-        actions.appendChild(toggleBtn);
-        actions.appendChild(delBtn);
-
-        li.appendChild(span);
-        li.appendChild(actions);
-        taskList.appendChild(li);
+      prodCat.innerHTML = "";
+      CATEGORIES.forEach(c => {
+        prodCat.add(new Option(c, c));
+        filterCat.add(new Option(c, c));
+        exportCat.add(new Option(c, c));
       });
     }
 
-    taskForm.addEventListener("submit", (e) => {
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = I18N[lang] || I18N.en;
+      document.getElementById("lang-select").value = lang;
+      document.getElementById("t-hero-title").textContent = t.heroTitle;
+      document.getElementById("t-hero-sub").textContent = t.heroSub;
+      document.getElementById("t-policy-banner").textContent = t.policyBanner;
+      document.getElementById("t-stat-prod").textContent = t.statProd;
+      document.getElementById("t-stat-sell").textContent = t.statSell;
+      document.getElementById("t-stat-fee").textContent = t.statFee;
+      document.getElementById("t-stat-rfq").textContent = t.statRfq;
+      document.getElementById("t-tab-market").textContent = t.tabMarket;
+      document.getElementById("t-tab-seller").textContent = t.tabSeller;
+      document.getElementById("t-tab-export").textContent = t.tabExport;
+      document.getElementById("t-tab-rfq").textContent = t.tabRfq;
+      document.getElementById("search-input").placeholder = t.searchPlaceholder;
+      document.getElementById("filter-category").options[0].text = t.allCat;
+      document.getElementById("export-category").options[0].text = t.allCat;
+      document.getElementById("filter-tier").options[0].text = t.allTier;
+      renderProducts();
+    }
+
+    function updateStats() {
+      document.getElementById("stat-products").textContent = state.products.length;
+      const uniqueSellers = new Set(state.products.filter(p => p.kyc === "verified").map(p => p.company));
+      document.getElementById("stat-sellers").textContent = uniqueSellers.size;
+      const totalFees = state.products.reduce((s, p) => s + Number(p.feePaid || 0), 0);
+      document.getElementById("stat-fees").textContent = `${totalFees} π`;
+      document.getElementById("stat-rfq").textContent = state.rfqs.length;
+    }
+
+    function renderProducts() {
+      const t = I18N[currentLang] || I18N.en;
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const cat = document.getElementById("filter-category").value;
+      const tier = document.getElementById("filter-tier").value;
+
+      const list = state.products
+        .filter(p => cat === "ALL" || p.category === cat)
+        .filter(p => tier === "ALL" || p.tier === tier)
+        .filter(p =>
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.company.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+        )
+        .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier]);
+
+      const container = document.getElementById("product-list");
+      container.innerHTML = "";
+
+      if (!list.length) {
+        container.innerHTML = `<div class="card" style="grid-column:1/-1;color:var(--muted);">No products found.</div>`;
+        return;
+      }
+
+      list.forEach(p => {
+        const badgeCls = p.tier === "top" ? "badge-tier-top" : p.tier === "mid" ? "badge-tier-mid" : "badge-tier-std";
+        const tierLabel = p.tier === "top" ? "TOP SPOTLIGHT" : p.tier === "mid" ? "MID SHOWCASE" : "STANDARD";
+
+        const card = document.createElement("div");
+        card.className = "product-card" + (p.tier === "top" ? " tier-top" : "");
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="badge ${badgeCls}">${tierLabel} • ${p.feePaid} π</span>
+              <span class="badge badge-kyc">${p.kyc === "verified" ? "✅ KYC" : "⏳ Pending"}</span>
+            </div>
+            <div class="product-title">${escapeHtml(p.name)}</div>
+            <div class="product-meta">${escapeHtml(p.category)}</div>
+            <div class="product-meta" style="margin-top:4px;">${escapeHtml(p.desc || "")}</div>
+            <div class="price-row">
+              <div class="price-tag">${p.price} π</div>
+              <div class="product-meta">MOQ: ${escapeHtml(p.moq)}</div>
+            </div>
+            <div class="product-meta" style="margin-top:6px;">
+              🏢 ${escapeHtml(p.company)} • 📍 ${escapeHtml(p.location)}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-pi" style="flex:1;padding:8px;" data-rfq="${p.id}">${t.quoteBtn}</button>
+            <button class="btn btn-danger" style="padding:8px 10px;" data-del="${p.id}">${t.deleteBtn}</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll("[data-rfq]").forEach(btn => {
+        btn.onclick = () => {
+          const prod = state.products.find(x => x.id === btn.dataset.rfq);
+          if (!prod) return;
+          state.rfqs.unshift({
+            id: "r" + Date.now(),
+            product: prod.name,
+            company: prod.company,
+            category: prod.category,
+            date: new Date().toLocaleString()
+          });
+          saveState();
+          updateStats();
+          renderRfqs();
+          showToast(`RFQ sent for ${prod.name}`);
+        };
+      });
+
+      container.querySelectorAll("[data-del]").forEach(btn => {
+        btn.onclick = () => {
+          state.products = state.products.filter(x => x.id !== btn.dataset.del);
+          saveState();
+          updateStats();
+          renderProducts();
+          showToast("Product removed");
+        };
+      });
+    }
+
+    function renderRfqs() {
+      const box = document.getElementById("rfq-list");
+      box.innerHTML = "";
+      if (!state.rfqs.length) {
+        box.innerHTML = `<div style="color:var(--muted);font-size:0.88rem;">अभी कोई RFQ इंक्वायरी नहीं आई है।</div>`;
+        return;
+      }
+      state.rfqs.forEach(r => {
+        const div = document.createElement("div");
+        div.style.cssText = "background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;";
+        div.innerHTML = `<strong>${escapeHtml(r.product)}</strong> <span style="color:var(--muted);font-size:0.82rem;">(${escapeHtml(r.category)})</span><div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">${escapeHtml(r.company)} • ${escapeHtml(r.date)}</div>`;
+        box.appendChild(div);
+      });
+    }
+
+    function loadSellerForm() {
+      document.getElementById("seller-company").value = state.seller.company || "";
+      document.getElementById("seller-pi").value = state.seller.piUser || "";
+      document.getElementById("seller-location").value = state.seller.location || "";
+      document.getElementById("seller-kyc").value = state.seller.kyc || "verified";
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["market", "seller", "export", "rfq"].forEach(id => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== btn.dataset.tab);
+        });
+      };
+    });
+
+    document.querySelectorAll(".tier-card").forEach(card => {
+      card.onclick = () => {
+        document.querySelectorAll(".tier-card").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedTier = card.dataset.tier;
+        const fee = TIER_FEES[selectedTier];
+        document.getElementById("btn-submit-prod").textContent = `Pi शुल्क (${fee} π) भुगतान कर लिस्ट करें`;
+      };
+    });
+
+    document.getElementById("btn-save-seller").onclick = () => {
+      state.seller = {
+        company: document.getElementById("seller-company").value.trim() || "Verified Seller",
+        piUser: document.getElementById("seller-pi").value.trim() || "@pi_user",
+        location: document.getElementById("seller-location").value.trim() || "Global",
+        kyc: document.getElementById("seller-kyc").value
+      };
+      saveState();
+      showToast("KYC Seller profile saved!");
+    };
+
+    document.getElementById("product-form").onsubmit = (e) => {
       e.preventDefault();
-      const text = taskInput.value.trim();
-      if (!text) return;
+      setErrorBox("");
 
-      const tasks = getTasks();
-      tasks.unshift({ text, done: false });
-      setTasks(tasks);
-      taskInput.value = "";
-      render();
-    });
+      if (state.seller.kyc !== "verified") {
+        setErrorBox("❌ केवल KYC वेरिफ़ाइड सेलर प्रोडक्ट लिस्ट कर सकते हैं।");
+        return;
+      }
 
-    clearBtn.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      render();
-    });
+      const name = document.getElementById("prod-name").value.trim();
+      const category = document.getElementById("prod-category").value;
+      const moq = document.getElementById("prod-moq").value.trim();
+      const desc = document.getElementById("prod-desc").value.trim();
 
-    render();
+      const blockedTerm = findBlockedItem(`${name} ${category} ${moq} ${desc}`);
+      if (blockedTerm) {
+        const t = I18N[currentLang] || I18N.en;
+        const errMsg = t.blockedError(blockedTerm);
+        setErrorBox(errMsg);
+        showToast(errMsg);
+        return;
+      }
+
+      const fee = TIER_FEES[selectedTier];
+      const prod = {
+        id: "p" + Date.now(),
+        name,
+        category,
+        price: Number(document.getElementById("prod-price").value),
+        moq,
+        desc,
+        tier: selectedTier,
+        feePaid: fee,
+        company: state.seller.company,
+        piUser: state.seller.piUser,
+        location: state.seller.location,
+        kyc: state.seller.kyc
+      };
+      state.products.unshift(prod);
+      saveState();
+      updateStats();
+      renderProducts();
+      e.target.reset();
+      showToast(`✅ Product listed! Demo Pi fee: ${fee} π`);
+    };
+
+    document.getElementById("btn-export-csv").onclick = () => {
+      const cat = document.getElementById("export-category").value;
+      const rows = state.products.filter(p => (cat === "ALL" || p.category === cat) && !findBlockedItem(`${p.name} ${p.desc} ${p.moq}`));
+      const header = ["Name", "Category", "Price_Pi", "MOQ", "Tier", "FeePaid_Pi", "Company", "PiUser", "Location", "KYC"];
+      const csv = [
+        header.join(","),
+        ...rows.map(r => [r.name, r.category, r.price, r.moq, r.tier, r.feePaid, r.company, r.piUser, r.location, r.kyc]
+          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      downloadFile(csv, `pib2b_${cat.replace(/\W+/g, "_")}.csv`, "text/csv;charset=utf-8;");
+      showToast("CSV exported!");
+    };
+
+    document.getElementById("btn-export-json").onclick = () => {
+      const cat = document.getElementById("export-category").value;
+      const rows = state.products.filter(p => (cat === "ALL" || p.category === cat) && !findBlockedItem(`${p.name} ${p.desc} ${p.moq}`));
+      downloadFile(JSON.stringify(rows, null, 2), `pib2b_${cat.replace(/\W+/g, "_")}.json`, "application/json");
+      showToast("JSON exported!");
+    };
+
+    document.getElementById("search-input").oninput = renderProducts;
+    document.getElementById("filter-category").onchange = renderProducts;
+    document.getElementById("filter-tier").onchange = renderProducts;
+    document.getElementById("lang-select").onchange = (e) => applyLanguage(e.target.value);
+
+    populateCategorySelects();
+    loadSellerForm();
+    updateStats();
+    applyLanguage(currentLang);
+    renderRfqs();
   </script>
 </body>
 </html>
