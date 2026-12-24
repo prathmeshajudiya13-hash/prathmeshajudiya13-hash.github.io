@@ -14,6 +14,7 @@
       --muted: #94a3b8;
       --pi: #facc15;
       --accent: #38bdf8;
+      --success: #22c55e;
       --danger: #ef4444;
       --border: rgba(255, 255, 255, 0.09);
       --radius: 14px;
@@ -30,7 +31,7 @@
       background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 42%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 50px;
+      padding-bottom: 56px;
     }
 
     .container {
@@ -98,6 +99,11 @@
       outline: none;
     }
 
+    #lang-select {
+      min-width: 138px;
+      font-weight: 600;
+    }
+
     select:focus, input:focus, textarea:focus {
       border-color: var(--pi);
     }
@@ -106,7 +112,7 @@
       font-size: 0.75rem;
       padding: 5px 10px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -125,19 +131,13 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
-    .badge-tier-top {
-      background: rgba(250, 204, 21, 0.18);
+    .badge-rank-top {
+      background: rgba(250, 204, 21, 0.2);
       color: var(--pi);
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      border: 1px solid rgba(250, 204, 21, 0.5);
     }
 
-    .badge-tier-mid {
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .badge-tier-std {
+    .badge-rank-std {
       background: rgba(148, 163, 184, 0.15);
       color: #cbd5e1;
       border: 1px solid rgba(148, 163, 184, 0.3);
@@ -149,7 +149,15 @@
       border-radius: 18px;
       padding: 20px;
       margin-top: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .hero h1 {
@@ -162,6 +170,7 @@
       color: var(--muted);
       font-size: 0.92rem;
       line-height: 1.5;
+      max-width: 680px;
     }
 
     .locale-pill {
@@ -186,11 +195,49 @@
       font-weight: 600;
     }
 
+    .highest-bid-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(34, 197, 94, 0.12));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .highest-bid-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--pi);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .highest-bid-detail {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .highest-bid-amount {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--pi);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .stat-box {
@@ -218,6 +265,7 @@
       overflow-x: auto;
       padding-bottom: 6px;
       margin-bottom: 14px;
+      align-items: center;
     }
 
     .tab-btn {
@@ -236,6 +284,40 @@
       background: var(--pi);
       color: #0b0f1a;
       border-color: var(--pi);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-pi {
+      background: var(--pi);
+      color: #0b0f1a;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.22);
+    }
+
+    .btn-accent {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .card {
@@ -270,32 +352,6 @@
       color: var(--muted);
     }
 
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-pi {
-      background: var(--pi);
-      color: #0b0f1a;
-    }
-
-    .btn-accent {
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-    }
-
     .error-box {
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.55);
@@ -308,31 +364,28 @@
       font-weight: 600;
     }
 
-    .tiers {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin: 10px 0 14px;
+    .fee-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
-    .tier-card {
+    .preset-chip {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      color: var(--pi);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .tier-card.selected {
+    .preset-chip.active {
+      background: var(--pi);
+      color: #0b0f1a;
       border-color: var(--pi);
-      box-shadow: 0 0 0 1px var(--pi) inset;
-    }
-
-    .tier-price {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--pi);
-      margin-top: 4px;
     }
 
     .front-search-card {
@@ -407,9 +460,9 @@
       gap: 10px;
     }
 
-    .product-card.tier-top {
-      border-color: rgba(250, 204, 21, 0.45);
-      background: linear-gradient(180deg, rgba(250, 204, 21, 0.08), var(--surface) 45%);
+    .product-card.rank-1 {
+      border-color: rgba(250, 204, 21, 0.65);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.12), var(--surface) 48%);
     }
 
     .product-title {
@@ -435,6 +488,42 @@
       font-size: 1.05rem;
       font-weight: 800;
       color: var(--pi);
+    }
+
+    /* Separate Listing Window / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hidden {
@@ -474,18 +563,34 @@
       <div class="top-actions">
         <span class="badge badge-live" id="status-badge">● Export Live</span>
         <select id="lang-select" aria-label="Language"></select>
+        <button class="btn btn-pi" type="button" id="btn-open-listing-window">For Export / For Listing</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1 id="t-hero-title">Global Pi B2B Export Marketplace</h1>
-      <p id="t-hero-sub">KYC-verified exporters list multiple products from one register — Top Export Spotlight costs more Pi, lower placements cost less.</p>
-      <div class="locale-pill" id="t-locale-info">Browser Locale: Auto-detected</div>
+      <div class="hero-top">
+        <div>
+          <h1 id="t-hero-title">Global Pi B2B Export Marketplace</h1>
+          <p id="t-hero-sub">Highest Pi listing fee ranks #1 at the top and lower Pi fees go down automatically. Click "For Export / For Listing" to open the KYC & export listing window.</p>
+          <div class="locale-pill" id="t-locale-info">Browser Locale: Auto-detected</div>
+        </div>
+        <button class="btn btn-pi" type="button" id="btn-hero-listing-window">For Export / For Listing</button>
+      </div>
+
+      <div class="highest-bid-banner" id="highest-bid-box">
+        <div>
+          <div class="highest-bid-title" id="t-high-label">🏆 LIVE HIGHEST PI LISTING</div>
+          <div class="highest-bid-detail" id="t-high-detail">Loading top Pi listing...</div>
+        </div>
+        <div class="highest-bid-amount" id="t-high-amount">0 π</div>
+      </div>
+
       <div class="policy-banner" id="t-policy-banner">
         🚫 Strict Export Policy: Non-veg, animal-derived products (meat, leather, wool, silk, bone, horn, seafood, eggs) & hunting/wildlife items are strictly prohibited and auto-blocked.
       </div>
+
       <div class="stats">
         <div class="stat-box">
           <div class="stat-val" id="stat-products">0</div>
@@ -497,7 +602,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-val" id="stat-fees">0 π</div>
-          <div class="stat-lbl" id="t-stat-fee">Export Listing Fees</div>
+          <div class="stat-lbl" id="t-stat-fee">Total Pi Fees</div>
         </div>
         <div class="stat-box">
           <div class="stat-val" id="stat-rfq">0</div>
@@ -508,24 +613,21 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="market" id="t-tab-market">Export Marketplace</button>
-      <button class="tab-btn" data-tab="seller" id="t-tab-seller">KYC & Export Register</button>
       <button class="tab-btn" data-tab="export" id="t-tab-export">Export Data</button>
       <button class="tab-btn" data-tab="rfq" id="t-tab-rfq">Export RFQ</button>
     </div>
 
-    <!-- MARKETPLACE TAB (FRONT PAGE) -->
+    <!-- FRONT MARKETPLACE TAB -->
     <section id="tab-market">
       <div class="front-search-card">
         <div class="filter-bar">
-          <input type="text" id="search-input" placeholder="Search export product or exporter..." />
+          <input type="text" id="search-input" placeholder="Search export product, type, or exporter..." />
           <select id="filter-category">
             <option value="ALL">All Export Categories</option>
           </select>
-          <select id="filter-tier">
-            <option value="ALL">All Export Tiers</option>
-            <option value="top">Top Export Spotlight (15 π)</option>
-            <option value="mid">Mid Export Showcase (8 π)</option>
-            <option value="std">Standard Export Catalog (3 π)</option>
+          <select id="filter-sort">
+            <option value="pi_desc">Highest Pi First (High → Low)</option>
+            <option value="pi_asc">Lowest Pi First (Low → High)</option>
           </select>
         </div>
         <div class="vendor-toggle-row">
@@ -540,93 +642,7 @@
       <div id="product-list"></div>
     </section>
 
-    <!-- SELLER REGISTER TAB -->
-    <section id="tab-seller" class="hidden">
-      <div class="card">
-        <h2 id="t-kyc-title">1. Exporter KYC Register (Company / Individual)</h2>
-        <div class="grid-2">
-          <div class="field">
-            <label id="t-lbl-company">Exporter / Company Name</label>
-            <input type="text" id="seller-company" placeholder="e.g. Patel Agro Global Export" />
-          </div>
-          <div class="field">
-            <label id="t-lbl-piuser">Pi Username / Wallet</label>
-            <input type="text" id="seller-pi" placeholder="@username" />
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label id="t-lbl-city">Export Hub / City / Country</label>
-            <input type="text" id="seller-location" placeholder="Gujarat, India" />
-          </div>
-          <div class="field">
-            <label id="t-lbl-kyc">KYC Status</label>
-            <select id="seller-kyc">
-              <option value="verified" id="t-kyc-ver">✅ Pi KYC Verified</option>
-              <option value="pending" id="t-kyc-pen">⏳ Verification Pending</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn btn-accent" type="button" id="btn-save-seller">Save Exporter KYC Profile</button>
-      </div>
-
-      <div class="card">
-        <h2 id="t-add-title">2. List Export Product (Tiered Pi Listing Fee)</h2>
-        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;" id="t-tier-note">
-          Higher Pi fee for Top Export Spotlight positions; lower Pi fee as you go down.
-        </p>
-
-        <div id="listing-error" class="error-box hidden"></div>
-
-        <div class="tiers" id="tier-selector">
-          <div class="tier-card selected" data-tier="top" data-fee="15">
-            <span class="badge badge-tier-top" id="t-tier-top-lbl">TOP EXPORT SPOTLIGHT</span>
-            <div class="tier-price">15 π / Export Item</div>
-            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="t-tier-top-desc">Top export placement priority</div>
-          </div>
-          <div class="tier-card" data-tier="mid" data-fee="8">
-            <span class="badge badge-tier-mid" id="t-tier-mid-lbl">MID EXPORT SHOWCASE</span>
-            <div class="tier-price">8 π / Export Item</div>
-            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="t-tier-mid-desc">Mid export visibility</div>
-          </div>
-          <div class="tier-card" data-tier="std" data-fee="3">
-            <span class="badge badge-tier-std" id="t-tier-std-lbl">STANDARD EXPORT</span>
-            <div class="tier-price">3 π / Export Item</div>
-            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="t-tier-std-desc">Lower export catalog placement</div>
-          </div>
-        </div>
-
-        <form id="product-form">
-          <div class="grid-2">
-            <div class="field">
-              <label id="t-lbl-pname">Export Product Name *</label>
-              <input type="text" id="prod-name" required placeholder="e.g. Organic Cotton Yarn Export" />
-            </div>
-            <div class="field">
-              <label id="t-lbl-pcat">Export Category *</label>
-              <select id="prod-category" required></select>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label id="t-lbl-pprice">Export Unit Price (in Pi) *</label>
-              <input type="number" step="0.01" min="0.01" id="prod-price" required placeholder="2.5" />
-            </div>
-            <div class="field">
-              <label id="t-lbl-pmoq">Export MOQ *</label>
-              <input type="text" id="prod-moq" required placeholder="500 Kg / 1 Container" />
-            </div>
-          </div>
-          <div class="field">
-            <label id="t-lbl-pdesc">Export Specification & Shipping Notes</label>
-            <textarea id="prod-desc" rows="2" placeholder="Quality grade, export packaging, port/shipping details..."></textarea>
-          </div>
-          <button class="btn btn-pi" type="submit" id="btn-submit-prod">Pay Export Fee (15 π) & List Product</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- EXPORT TAB -->
+    <!-- EXPORT DATA TAB -->
     <section id="tab-export" class="hidden">
       <div class="card">
         <h2 id="t-exp-title">Category-Wise Export Data (CSV / JSON)</h2>
@@ -662,6 +678,96 @@
       PiExport Hub • Global B2B Export Platform on GitHub Pages (localStorage) • Live Pi Payments require Pi SDK Backend Verification
     </div>
   </main>
+
+  <!-- SEPARATE WINDOW (MODAL) FOR EXPORT / FOR LISTING -->
+  <div id="listing-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <h2 style="margin:0;" id="t-win-title">For Export / For Listing — KYC & Pi Fee</h2>
+          <div style="font-size:0.78rem;color:var(--muted);" id="t-win-sub">Higher Pi listing fee places your export product closer to #1.</div>
+        </div>
+        <button class="btn btn-ghost" type="button" id="btn-close-listing-window">✕</button>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <h2 id="t-kyc-title">1. Exporter KYC Register</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label id="t-lbl-company">Exporter / Company Name</label>
+            <input type="text" id="seller-company" placeholder="e.g. Patel Agro Global Export" />
+          </div>
+          <div class="field">
+            <label id="t-lbl-piuser">Pi Username / Wallet</label>
+            <input type="text" id="seller-pi" placeholder="@username" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label id="t-lbl-city">Export Hub / City / Country</label>
+            <input type="text" id="seller-location" placeholder="Gujarat, India" />
+          </div>
+          <div class="field">
+            <label id="t-lbl-kyc">KYC Status</label>
+            <select id="seller-kyc">
+              <option value="verified" id="t-kyc-ver">✅ Pi KYC Verified</option>
+              <option value="pending" id="t-kyc-pen">⏳ Verification Pending</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-accent" type="button" id="btn-save-seller">Save Exporter KYC Profile</button>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <h2 id="t-add-title">2. List Export Product (Higher Pi = Higher Rank)</h2>
+        <div id="listing-error" class="error-box hidden"></div>
+
+        <div class="fee-presets" id="fee-presets">
+          <button type="button" class="preset-chip active" data-fee="25">25 π (Top Boost)</button>
+          <button type="button" class="preset-chip" data-fee="15">15 π</button>
+          <button type="button" class="preset-chip" data-fee="8">8 π</button>
+          <button type="button" class="preset-chip" data-fee="3">3 π</button>
+        </div>
+
+        <form id="product-form">
+          <div class="grid-2">
+            <div class="field">
+              <label id="t-lbl-fee">Pi Listing Fee (Higher = Top Position) *</label>
+              <input type="number" step="0.01" min="0.1" id="prod-fee" required value="25" />
+            </div>
+            <div class="field">
+              <label id="t-lbl-pcat">Export Category *</label>
+              <select id="prod-category" required></select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label id="t-lbl-pname">Export Product Name *</label>
+              <input type="text" id="prod-name" required placeholder="e.g. Organic Cotton Yarn Export" />
+            </div>
+            <div class="field">
+              <label id="t-lbl-pprice">Export Unit Price (in Pi) *</label>
+              <input type="number" step="0.01" min="0.01" id="prod-price" required placeholder="2.5" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label id="t-lbl-pmoq">Export MOQ *</label>
+              <input type="text" id="prod-moq" required placeholder="500 Kg / 1 Container" />
+            </div>
+            <div class="field">
+              <label id="t-lbl-pdesc">Export Specification & Shipping Notes</label>
+              <input type="text" id="prod-desc" placeholder="Grade, export packaging, port details..." />
+            </div>
+          </div>
+
+          <button class="btn btn-pi" style="width:100%;" type="submit" id="btn-submit-prod">Pay Listing Fee (25 π) & Publish Export</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast hidden"></div>
 
@@ -766,27 +872,33 @@
     const BASE_EN = {
       brand: "PiExport Hub • Global Export",
       liveBadge: "● Export Live",
+      listingBtn: "For Export / For Listing",
       heroTitle: "Global Pi B2B Export Marketplace",
-      heroSub: "KYC-verified exporters list multiple products from one register — Top Export Spotlight costs more Pi, lower placements cost less.",
+      heroSub: "Higher Pi listing fee ranks #1 at the top and lower Pi fees go down automatically. Open the separate window to register KYC or list export products.",
       localePrefix: "Browser Locale",
       policyBanner: "🚫 Strict Export Policy: Non-veg, animal-derived products (meat, leather, wool, silk, bone, horn, seafood, eggs) & hunting/wildlife items are strictly prohibited and auto-blocked.",
+      highLabel: "🏆 LIVE HIGHEST PI LISTING",
+      noHighListing: "No listings yet",
+      highDetail: (item) => `${item.name} • ${item.company} (${item.location})`,
       blockedError: (term) => `❌ Export Blocked: "${term}" (non-veg, animal, or hunting item) cannot be listed or exported on this platform.`,
       kycRequired: "❌ Only KYC-verified exporters can list export products.",
       statProd: "Export Products",
       statSell: "KYC Exporters",
-      statFee: "Export Listing Fees",
+      statFee: "Total Pi Fees",
       statRfq: "Export Inquiries (RFQ)",
       tabMarket: "Export Marketplace",
-      tabSeller: "KYC & Export Register",
       tabExport: "Export Data",
       tabRfq: "Export RFQ",
       searchPlaceholder: "Search export product, type, or exporter...",
       allCat: "All Export Categories",
-      allTier: "All Export Tiers",
+      sortDesc: "Highest Pi First (High → Low)",
+      sortAsc: "Lowest Pi First (Low → High)",
       groupVendors: "Show same-type products from different vendors together",
       vendorGroupPrefix: "Same Product • Multiple Vendors",
       resultCount: (n) => `${n} export listings`,
-      kycTitle: "1. Exporter KYC Register (Company / Individual)",
+      winTitle: "For Export / For Listing — KYC & Pi Fee",
+      winSub: "Higher Pi listing fee automatically ranks your product higher on the marketplace.",
+      kycTitle: "1. Exporter KYC Register",
       lblCompany: "Exporter / Company Name",
       lblPiUser: "Pi Username / Wallet",
       lblCity: "Export Hub / City / Country",
@@ -794,20 +906,14 @@
       kycVer: "✅ Pi KYC Verified",
       kycPen: "⏳ Verification Pending",
       saveKycBtn: "Save Exporter KYC Profile",
-      addTitle: "2. List Export Product (Tiered Pi Listing Fee)",
-      tierNote: "Higher Pi fee for Top Export Spotlight positions; lower Pi fee as you go down.",
-      tierTopLbl: "TOP EXPORT SPOTLIGHT",
-      tierTopDesc: "Top export placement priority",
-      tierMidLbl: "MID EXPORT SHOWCASE",
-      tierMidDesc: "Mid export visibility",
-      tierStdLbl: "STANDARD EXPORT",
-      tierStdDesc: "Lower export catalog placement",
-      lblPname: "Export Product Name *",
+      addTitle: "2. List Export Product (Higher Pi = Top Rank)",
+      lblFee: "Pi Listing Fee (Higher = Top Position) *",
       lblPcat: "Export Category *",
+      lblPname: "Export Product Name *",
       lblPprice: "Export Unit Price (in Pi) *",
       lblPmoq: "Export MOQ *",
       lblPdesc: "Export Specification & Shipping Notes",
-      submitProdBtn: (fee) => `Pay Export Fee (${fee} π) & List Product`,
+      submitProdBtn: (fee) => `Pay Listing Fee (${fee} π) & Publish Export`,
       expTitle: "Category-Wise Export Data (CSV / JSON)",
       expSub: "Export products by export category or download the full export catalog in one click.",
       lblExpCat: "Select Export Category",
@@ -826,26 +932,45 @@
         ...BASE_EN,
         brand: "PiExport Hub • ग्लोबल एक्सपोर्ट",
         liveBadge: "● एक्सपोर्ट लाइव",
+        listingBtn: "For Export / For Listing",
         heroTitle: "ग्लोबल Pi B2B एक्सपोर्ट मार्केटप्लेस",
-        heroSub: "KYC वेरिफ़ाइड एक्सपोर्टर एक ही रजिस्टर से कई प्रोडक्ट लिस्ट करें — ऊपर (Top Export Spotlight) अधिक Pi शुल्क और नीचे कम एक्सपोर्ट शुल्क।",
+        heroSub: "जो जितना ज़्यादा Pi लिस्टिंग शुल्क देगा, उसका प्रोडक्ट अपने आप सबसे ऊपर आएगा और कम Pi वाला नीचे जाएगा। अलग विंडो खोलने के लिए बटन दबाएं।",
         localePrefix: "ब्राउज़र भाषा",
         policyBanner: "🚫 सख़्त एक्सपोर्ट नियम: नॉनवेज, एनिमल/पशु उत्पाद (मीट, लेदर, ऊन, रेशम, हड्डी, सींग, सीफ़ूड, अंडे) और शिकार से जुड़ी चीज़ें सख़्त मना हैं और अपने आप ब्लॉक हो जाएंगी।",
+        highLabel: "🏆 लाइव सबसे ज़्यादा Pi लिस्टिंग (HIGHEST PI)",
+        noHighListing: "अभी कोई लिस्टिंग नहीं है",
         blockedError: (term) => `❌ एक्सपोर्ट ब्लॉक: "${term}" (नॉनवेज, एनिमल या शिकार की चीज़) इस एक्सपोर्ट प्लेटफ़ॉर्म पर लिस्ट या एक्सपोर्ट नहीं की जा सकती।`,
         kycRequired: "❌ केवल KYC वेरिफ़ाइड एक्सपोर्टर ही प्रोडक्ट लिस्ट कर सकते हैं।",
         statProd: "एक्सपोर्ट प्रोडक्ट",
         statSell: "KYC एक्सपोर्टर",
-        statFee: "कुल एक्सपोर्ट शुल्क",
+        statFee: "कुल Pi शुल्क",
         statRfq: "एक्सपोर्ट इंक्वायरी (RFQ)",
         tabMarket: "एक्सपोर्ट मार्केटप्लेस",
-        tabSeller: "KYC व एक्सपोर्ट रजिस्टर",
         tabExport: "एक्सपोर्ट डेटा",
         tabRfq: "एक्सपोर्ट RFQ",
         searchPlaceholder: "एक्सपोर्ट प्रोडक्ट, प्रकार या कंपनी खोजें...",
         allCat: "सभी एक्सपोर्ट कैटेगरी",
-        allTier: "सभी एक्सपोर्ट टियर",
+        sortDesc: "सबसे ज़्यादा Pi पहले (High → Low)",
+        sortAsc: "सबसे कम Pi पहले (Low → High)",
         groupVendors: "एक ही तरह के प्रोडक्ट के अलग-अलग वेंडर एक साथ दिखाएं",
         vendorGroupPrefix: "समान प्रोडक्ट • अलग-अलग वेंडर",
-        resultCount: (n) => `${n} एक्सपोर्ट लिस्टिंग`, kycTitle: "1. एक्सपोर्टर KYC रजिस्टर (कंपनी / व्यक्ति)", lblCompany: "एक्सपोर्टर / कंपनी का नाम", lblPiUser: "Pi यूज़रनेम / वॉलेट", lblCity: "एक्सपोर्ट हब / शहर / देश", lblKyc: "KYC स्थिति", saveKycBtn: "एक्सपोर्टर KYC प्रोफ़ाइल सेव करें", addTitle: "2. नया एक्सपोर्ट प्रोडक्ट लिस्ट करें (हर आइटम पर अलग Pi चार्ज)", tierNote: "ऊपर की एक्सपोर्ट पोज़िशन के लिए अधिक Pi शुल्क और नीचे जाने पर कम शुल्क।", tierTopLbl: "TOP EXPORT SPOTLIGHT", tierTopDesc: "पेज के सबसे ऊपर एक्सपोर्ट प्राथमिकता", tierMidLbl: "MID EXPORT SHOWCASE", tierMidDesc: "मध्य एक्सपोर्ट विज़िबिलिटी", tierStdLbl: "STANDARD EXPORT", tierStdDesc: "नीचे की एक्सपोर्ट सूची", lblPname: "एक्सपोर्ट प्रोडक्ट का नाम *", lblPcat: "एक्सपोर्ट कैटेगरी *", lblPprice: "एक्सपोर्ट यूनिट कीमत (Pi में) *", lblPmoq: "एक्सपोर्ट MOQ *", lblPdesc: "एक्सपोर्ट विवरण व शिपिंग जानकारी", submitProdBtn: (fee) => `एक्सपोर्ट शुल्क (${fee} π) भरें और प्रोडक्ट लिस्ट करें`,
+        resultCount: (n) => `${n} एक्सपोर्ट लिस्टिंग`,
+        winTitle: "For Export / For Listing — KYC व Pi लिस्टिंग शुल्क",
+        winSub: "ज़्यादा Pi शुल्क देने पर आपका प्रोडक्ट अपने आप ऊपर की रैंक पर आएगा।",
+        kycTitle: "1. एक्सपोर्टर KYC रजिस्टर",
+        lblCompany: "एक्सपोर्टर / कंपनी का नाम",
+        lblPiUser: "Pi यूज़रनेम / वॉलेट",
+        lblCity: "एक्सपोर्ट हब / शहर / देश",
+        lblKyc: "KYC स्थिति",
+        saveKycBtn: "एक्सपोर्टर KYC प्रोफ़ाइल सेव करें",
+        addTitle: "2. नया एक्सपोर्ट प्रोडक्ट लिस्ट करें (ज़्यादा Pi = ऊपर रैंक)",
+        lblFee: "Pi लिस्टिंग शुल्क (ज़्यादा = सबसे ऊपर) *",
+        lblPcat: "एक्सपोर्ट कैटेगरी *",
+        lblPname: "एक्सपोर्ट प्रोडक्ट का नाम *",
+        lblPprice: "एक्सपोर्ट यूनिट कीमत (Pi में) *",
+        lblPmoq: "एक्सपोर्ट MOQ *",
+        lblPdesc: "एक्सपोर्ट विवरण व शिपिंग जानकारी",
+        submitProdBtn: (fee) => `लिस्टिंग शुल्क (${fee} π) भरें और प्रोडक्ट पब्लिश करें`,
         expTitle: "कैटेगरी-वार एक्सपोर्ट डेटा (CSV / JSON)",
         expSub: "किसी भी एक्सपोर्ट कैटेगरी या पूरे एक्सपोर्ट कैटलॉग का डेटा एक क्लिक में डाउनलोड करें।",
         lblExpCat: "एक्सपोर्ट कैटेगरी चुनें",
@@ -861,52 +986,46 @@
         brand: "PiExport Hub • గ్లోబల్ ఎగుమతి",
         liveBadge: "● ఎగుమతి లైవ్",
         heroTitle: "గ్లోబల్ Pi B2B ఎగుమతి మార్కెట్‌ప్లేస్",
-        heroSub: "KYC ధృవీకరించబడిన ఎగుమతిదారులు ఒకే రిజిస్టర్ నుండి అనేక ఎగుమతి ఉత్పత్తులను జాబితా చేయవచ్చు — పై స్థానాలకు ఎక్కువ Pi రుసుము, కింది వాటికి తక్కువ రుసుము.",
+        heroSub: "ఎక్కువ Pi లిస్టింగ్ రుసుము చెల్లించే ఉత్పత్తి ఆటోమేటిక్‌గా పైన వస్తుంది, తక్కువ రుసుము ఉన్నవి కిందికి వెళ్తాయి.",
         localePrefix: "బ్రౌజర్ భాష",
-        policyBanner: "🚫 కఠిన ఎగుమతి నియమం: నాన్-వెజ్, జంతు ఉత్పత్తులు (మాంసం, తోలు, ఉన్ని, పట్టు, ఎముకలు, కొమ్ములు, సీఫుడ్, గుడ్లు) మరియు వేట/వన్యప్రాణి వస్తువులు నిషేధించబడ్డాయి మరియు ఆటోమేటిక్‌గా బ్లాక్ అవుతాయి.",
-        blockedError: (term) => `❌ ఎగుమతి బ్లాక్: "${term}" (నాన్-వెజ్, జంతు లేదా వేట వస్తువు) ఈ ఎగుమతి ప్లాట్‌ఫారమ్‌లో జాబితా లేదా ఎగుమతి చేయబడదు.`, kycRequired: "❌ KYC ధృవీకరించబడిన ఎగుమతిదారులు మాత్రమే ఉత్పత్తులను జాబితా చేయగలరు.", statProd: "ఎగుమతి ఉత్పత్తులు", statSell: "KYC ఎగుమతిదారులు", statFee: "మొత్తం ఎగుమతి రుసుము", statRfq: "ఎగుమతి విచారణలు (RFQ)", tabMarket: "ఎగుమతి మార్కెట్", tabSeller: "KYC & ఎగుమతి రిజిస్టర్", tabExport: "ఎగుమతి డేటా", tabRfq: "ఎగుమతి RFQ", searchPlaceholder: "ఎగుమతి ఉత్పత్తి, రకం లేదా సంస్థ కోసం వెతకండి...", allCat: "అన్ని ఎగుమతి కేటగిరీలు", allTier: "అన్ని ఎగుమతి టైర్లు", groupVendors: "ఒకే రకమైన ఉత్పత్తుల వివిధ విక్రేతలను కలిపి చూపండి", vendorGroupPrefix: "ఒకే ఉత్పత్తి • వివిధ విక్రేతలు", resultCount: (n) => `${n} ఎగుమతి జాబితాలు`,
-        kycTitle: "1. ఎగుమతిదారు KYC రిజిస్టర్ (సంస్థ / వ్యక్తి)",
-        lblCompany: "ఎగుమతిదారు / సంస్థ పేరు",
-        lblPiUser: "Pi యూజర్‌నేమ్ / వాలెట్",
-        lblCity: "ఎగుమతి కేంద్రం / నగరం / దేశం",
-        lblKyc: "KYC స్థితి",
-        saveKycBtn: "ఎగుమతిదారు KYC ప్రొఫైల్ సేవ్ చేయండి",
-        addTitle: "2. కొత్త ఎగుమతి ఉత్పత్తిని జాబితా చేయండి",
-        tierNote: "పై ఎగుమతి స్థానాలకు ఎక్కువ Pi రుసుము మరియు కిందికి తక్కువ రుసుము.",
-        tierTopLbl: "టాప్ ఎగుమతి స్పాట్‌లైట్",
-        tierTopDesc: "పేజీ పైన ఎగుమతి ప్రాధాన్యత",
-        tierMidLbl: "మిడ్ ఎగుమతి షోకేస్",
-        tierMidDesc: "మధ్య ఎగుమతి దృశ్యమానత",
-        tierStdLbl: "స్టాండర్డ్ ఎగుమతి",
-        tierStdDesc: "దిగువ ఎగుమతి కేటలాగ్",
-        lblPname: "ఎగుమతి ఉత్పత్తి పేరు *",
-        lblPcat: "ఎగుమతి కేటగిరీ *",
-        lblPprice: "ఎగుమతి యూనిట్ ధర (Pi లో) *",
-        lblPmoq: "ఎగుమతి MOQ *",
-        lblPdesc: "ఎగుమతి వివరాలు & షిప్పింగ్ సమాచారం",
-        submitProdBtn: (fee) => `ఎగుమతి రుసుము (${fee} π) చెల్లించి జాబితా చేయండి`, expTitle: "కేటగిరీ వారీగా ఎగుమతి డేటా (CSV / JSON)", expSub: "ఏదైనా ఎగుమతి కేటగిరీ లేదా పూర్తి జాబితా డేటాను ఒక్క క్లిక్‌తో డౌన్‌లోడ్ చేయండి.", lblExpCat: "ఎగుమతి కేటగిరీ ఎంచుకోండి", exportCsvBtn: "ఎగుమతి CSV (Excel)", exportJsonBtn: "ఎగుమతి JSON", rfqTitle: "అందిన ఎగుమతి విచారణలు (RFQ)", noRfq: "ఇంకా ఎగుమతి విచారణలు రాలేదు.", quoteBtn: "ఎగుమతి కొటేషన్ అడగండి", deleteBtn: "తొలగించు" }, gu: { ...BASE_EN, brand: "PiExport Hub • ગ્લોબલ એક્સપોર્ટ", liveBadge: "● એક્સપોર્ટ લાઈવ", heroTitle: "ગ્લોબલ Pi B2B એક્સપોર્ટ માર્કેટપ્લેસ", heroSub: "KYC વેરિફાઇડ એક્સપોર્ટર્સ એક જ રજિસ્ટરમાંથી અનેક પ્રોડક્ટ લિસ્ટ કરે — ઉપરના એક્સપોર્ટ સ્થાન માટે વધુ Pi ચાર્જ અને નીચે ઓછો ચાર્જ.", localePrefix: "બ્રાઉઝર ભાષા", policyBanner: "🚫 કડક એક્સપોર્ટ નિયમ: નોનવેજ, પ્રાણીજન્ય ચીજો (માંસ, ચામડું, ઊન, રેશમ, હાડકાં, સીંગડા, સીફૂડ, ઈંડા) અને શિકાર સંબંધિત ચીજો સખત પ્રતિબંધિત છે.", blockedError: (term) => `❌ એક્સપોર્ટ બ્લોક: "${term}" સંબંધિત નોનવેજ, પ્રાણી અથવા શિકારની વસ્તુઓ આ એક્સપોર્ટ પ્લેટફોર્મ પર લિસ્ટ થઈ શકતી નથી.`,
-        kycRequired: "❌ માત્ર KYC વેરિફાઇડ એક્સપોર્ટર્સ જ પ્રોડક્ટ લિસ્ટ કરી શકે છે.",
+        policyBanner: "🚫 కఠిన ఎగుమతి నియమం: నాన్-వెజ్, జంతు ఉత్పత్తులు మరియు వేట/వన్యప్రాణి వస్తువులు నిషేధించబడ్డాయి.",
+        highLabel: "🏆 లైవ్ అత్యధిక Pi లిస్టింగ్",
+        statProd: "ఎగుమతి ఉత్పత్తులు",
+        statSell: "KYC ఎగుమతిదారులు",
+        statFee: "మొత్తం Pi రుసుము",
+        statRfq: "ఎగుమతి విచారణలు (RFQ)",
+        tabMarket: "ఎగుమతి మార్కెట్",
+        tabExport: "ఎగుమతి డేటా",
+        tabRfq: "ఎగుమతి RFQ",
+        searchPlaceholder: "ఎగుమతి ఉత్పత్తి లేదా సంస్థ కోసం వెతకండి...",
+        allCat: "అన్ని ఎగుమతి కేటగిరీలు",
+        groupVendors: "ఒకే రకమైన ఉత్పత్తుల వివిధ విక్రేతలను కలిపి చూపండి",
+        vendorGroupPrefix: "ఒకే ఉత్పత్తి • వివిధ విక్రేతలు",
+        resultCount: (n) => `${n} ఎగుమతి జాబితాలు`,
+        quoteBtn: "ఎగుమతి కొటేషన్ అడగండి",
+        deleteBtn: "తొలగించు"
+      },
+      gu: {
+        ...BASE_EN,
+        brand: "PiExport Hub • ગ્લોબલ એક્સપોર્ટ",
+        liveBadge: "● એક્સપોર્ટ લાઈવ",
+        heroTitle: "ગ્લોબલ Pi B2B એક્સપોર્ટ માર્કેટપ્લેસ",
+        heroSub: "જેટલો વધુ Pi લિસ્ટિંગ ચાર્જ ચૂકવશો તેટલું પ્રોડક્ટ ઓટોમેટિક ઉપર આવશે અને ઓછો ચાર્જ નીચે જશે.",
+        localePrefix: "બ્રાઉઝર ભાષા",
+        policyBanner: "🚫 કડક એક્સપોર્ટ નિયમ: નોનવેજ, પ્રાણીજન્ય ચીજો અને શિકાર સંબંધિત ચીજો સખત પ્રતિબંધિત છે.",
+        highLabel: "🏆 લાઈવ સૌથી વધુ Pi લિસ્ટિંગ",
         statProd: "એક્સપોર્ટ પ્રોડક્ટ",
         statSell: "KYC એક્સપોર્ટર્સ",
-        statFee: "કુલ એક્સપોર્ટ ફી",
+        statFee: "કુલ Pi ફી",
         statRfq: "એક્સપોર્ટ પૂછપરછ (RFQ)",
         tabMarket: "એક્સપોર્ટ માર્કેટપ્લેસ",
-        tabSeller: "KYC અને એક્સપોર્ટ રજિસ્ટર",
         tabExport: "એક્સપોર્ટ ડેટા",
         tabRfq: "એક્સપોર્ટ RFQ",
         searchPlaceholder: "એક્સપોર્ટ પ્રોડક્ટ અથવા કંપની શોધો...",
         allCat: "બધી એક્સપોર્ટ કેટેગરી",
-        allTier: "બધા એક્સપોર્ટ ટિયર",
         groupVendors: "એક જ પ્રકારના પ્રોડક્ટના અલગ-અલગ વેન્ડર સાથે બતાવો",
         vendorGroupPrefix: "સમાન પ્રોડક્ટ • વિવિધ વેન્ડર્સ",
-        resultCount: (n) => `${n} એક્સપોર્ટ લિસ્ટિંગ`, kycTitle: "1. એક્સપોર્ટર KYC રજિસ્ટર", lblCompany: "એક્સપોર્ટર / કંપનીનું નામ", lblPiUser: "Pi યુઝરનેમ / વોલેટ", lblCity: "એક્સપોર્ટ હબ / શહેર / દેશ", lblKyc: "KYC સ્થિતિ", saveKycBtn: "એક્સપોર્ટર KYC પ્રોફાઇલ સેવ કરો", addTitle: "2. નવું એક્સપોર્ટ પ્રોડક્ટ લિસ્ટ કરો", lblPname: "એક્સપોર્ટ પ્રોડક્ટનું નામ *", lblPcat: "એક્સપોર્ટ કેટેગરી *", lblPprice: "એક્સપોર્ટ યુનિટ કિંમત (Pi માં) *", lblPmoq: "એક્સપોર્ટ MOQ *", lblPdesc: "એક્સપોર્ટ વિગત અને શિપિંગ નોંધ", submitProdBtn: (fee) => `એક્સપોર્ટ ફી (${fee} π) ચૂકવી લિસ્ટ કરો`,
-        expTitle: "કેટેગરી મુજબ એક્સપોર્ટ ડેટા (CSV / JSON)",
-        expSub: "કોઈપણ એક્સપોર્ટ કેટેગરીનો ડેટા એક ક્લિકમાં એક્સપોર્ટ કરો.",
-        lblExpCat: "એક્સપોર્ટ કેટેગરી પસંદ કરો",
-        exportCsvBtn: "એક્સપોર્ટ CSV (Excel)",
-        exportJsonBtn: "એક્સપોર્ટ JSON",
-        rfqTitle: "મળેલી એક્સપોર્ટ પૂછપરછ (RFQ)",
-        noRfq: "હજુ સુધી કોઈ એક્સપોર્ટ પૂછપરછ મળી નથી.",
+        resultCount: (n) => `${n} એક્સપોર્ટ લિસ્ટિંગ`,
         quoteBtn: "એક્સપોર્ટ કોટેશન માંગો",
         deleteBtn: "કાઢો"
       },
@@ -915,23 +1034,163 @@
         brand: "PiExport Hub • ग्लोबल एक्सपोर्ट",
         liveBadge: "● एक्सपोर्ट लाईव्ह",
         heroTitle: "ग्लोबल Pi B2B एक्सपोर्ट मार्केटप्लेस",
-        heroSub: "KYC व्हेरिफाईड एक्सपोर्टर्स एकाच रजिस्टरमधून अनेक प्रॉडक्ट लिस्ट करू शकतात — वरच्या एक्सपोर्ट स्थानासाठी जास्त Pi शुल्क आणि खाली कमी शुल्क.",
+        heroSub: "जास्त Pi लिस्टिंग शुल्क देणारे प्रॉडक्ट आपोआप वर येते आणि कमी शुल्क असलेले खाली जाते.",
         localePrefix: "ब्राउझर भाषा",
-        policyBanner: "🚫 कडक एक्सपोर्ट नियम: नॉनवेज, प्राणीजन्य उत्पादने (मांस, चामडे, लोकर, रेशीम, हाडे, शिंगे, सीफूड, अंडी) आणि शिकार संबंधित गोष्टी कठोरपणे प्रतिबंधित आहेत.",
-        blockedError: (term) => `❌ एक्सपोर्ट ब्लॉक: "${term}" संबंधित नॉनवेज, प्राणी किंवा शिकारच्या वस्तू या एक्सपोर्ट प्लॅटफॉर्मवर लिस्ट करता येणार नाहीत.`, kycRequired: "❌ फक्त KYC व्हेरिफाईड एक्सपोर्टर्स प्रॉडक्ट लिस्ट करू शकतात.", statProd: "एक्सपोर्ट प्रॉडक्ट्स", statSell: "KYC एक्सपोर्टर्स", statFee: "एकूण एक्सपोर्ट शुल्क", statRfq: "एक्सपोर्ट चौकशी (RFQ)", tabMarket: "एक्सपोर्ट मार्केटप्लेस", tabSeller: "KYC व एक्सपोर्ट रजिस्टर", tabExport: "एक्सपोर्ट डेटा", tabRfq: "एक्सपोर्ट RFQ", searchPlaceholder: "एक्सपोर्ट प्रॉडक्ट किंवा कंपनी शोधा...", allCat: "सर्व एक्सपोर्ट कॅटेगरी", allTier: "सर्व एक्सपोर्ट टियर", groupVendors: "एकाच प्रकारच्या प्रॉडक्टचे वेगवेगळे व्हेंडर्स एकत्र दाखवा", vendorGroupPrefix: "समान प्रॉडक्ट • विविध व्हेंडर्स", resultCount: (n) => `${n} एक्सपोर्ट लिस्टिंग`,
-        kycTitle: "1. एक्सपोर्टर KYC रजिस्टर",
-        lblCompany: "एक्सपोर्टर / कंपनीचे नाव",
-        lblPiUser: "Pi युझरनेम / वॉलेट",
-        lblCity: "एक्सपोर्ट हब / शहर / देश",
-        lblKyc: "KYC स्थिती",
-        saveKycBtn: "एक्सपोर्टर KYC प्रोफाइल सेव्ह करा",
-        addTitle: "2. नवीन एक्सपोर्ट प्रॉडक्ट लिस्ट करा",
-        lblPname: "एक्सपोर्ट प्रॉडक्टचे नाव *",
-        lblPcat: "एक्सपोर्ट कॅटेगरी *",
-        lblPprice: "एक्सपोर्ट युनिट किंमत (Pi मध्ये) *",
-        lblPmoq: "एक्सपोर्ट MOQ *",
-        lblPdesc: "एक्सपोर्ट तपशील व शिपिंग माहिती",
-        submitProdBtn: (fee) => `एक्सपोर्ट शुल्क (${fee} π) भरून लिस्ट करा`, expTitle: "कॅटेगरीनुसार एक्सपोर्ट डेटा (CSV / JSON)", expSub: "कोणत्याही एक्सपोर्ट कॅटेगरीचा डेटा एका क्लिकमध्ये एक्सपोर्ट करा.", lblExpCat: "एक्सपोर्ट कॅटेगरी निवडा", exportCsvBtn: "एक्सपोर्ट CSV (Excel)", exportJsonBtn: "एक्सपोर्ट JSON", rfqTitle: "प्राप्त एक्सपोर्ट चौकशी (RFQ)", noRfq: "अजून कोणतीही एक्सपोर्ट चौकशी आलेली नाही.", quoteBtn: "एक्सपोर्ट कोटेशन मागा", deleteBtn: "हटवा" }, es: { ...BASE_EN, brand: "PiExport Hub • Exportación Global", heroTitle: "Mercado B2B Global de Exportación Pi", tabMarket: "Mercado Export", tabSeller: "KYC y Registro Export", tabExport: "Exportar Datos", tabRfq: "Solicitudes Export (RFQ)", exportCsvBtn: "Exportar CSV (Excel)", exportJsonBtn: "Exportar JSON", quoteBtn: "Pedir Cotización Export" }, fr: { ...BASE_EN, brand: "PiExport Hub • Export Global", heroTitle: "Place de Marché B2B Export Pi Mondiale", tabMarket: "Marché Export", tabSeller: "KYC & Registre Export", tabExport: "Exporter Données", tabRfq: "Devis Export (RFQ)", exportCsvBtn: "Exporter CSV (Excel)", exportJsonBtn: "Exporter JSON", quoteBtn: "Demander Devis Export" }, de: { ...BASE_EN, brand: "PiExport Hub • Globaler Export", heroTitle: "Globaler Pi B2B Export-Marktplatz", tabMarket: "Export-Marktplatz", tabSeller: "KYC & Export-Register", tabExport: "Export-Daten", tabRfq: "Export-Anfragen (RFQ)", exportCsvBtn: "CSV (Excel) exportieren", exportJsonBtn: "JSON exportieren", quoteBtn: "Export-Angebot anfragen" }, pt: { ...BASE_EN, brand: "PiExport Hub • Exportação Global", heroTitle: "Marketplace B2B Global de Exportação Pi", tabMarket: "Mercado Export", tabSeller: "KYC e Registro Export", tabExport: "Exportar Dados", tabRfq: "Cotações Export (RFQ)", exportCsvBtn: "Exportar CSV (Excel)", exportJsonBtn: "Exportar JSON", quoteBtn: "Solicitar Cotação Export" }, ar: { ...BASE_EN, brand: "PiExport Hub • تصدير عالمي", heroTitle: "سوق Pi B2B العالمي للتصدير", tabMarket: "سوق التصدير", tabSeller: "KYC وسجل التصدير", tabExport: "تصدير البيانات", tabRfq: "طلبات التصدير (RFQ)", exportCsvBtn: "تصدير CSV (Excel)", exportJsonBtn: "تصدير JSON", quoteBtn: "طلب عرض تصدير" }, zh: { ...BASE_EN, brand: "PiExport Hub • 全球出口", heroTitle: "全球 Pi B2B 出口贸易市场", tabMarket: "出口市场", tabSeller: "KYC 与出口登记", tabExport: "导出数据", tabRfq: "出口询盘 (RFQ)", exportCsvBtn: "导出 CSV (Excel)", exportJsonBtn: "导出 JSON", quoteBtn: "请求出口报价" }, ja: { ...BASE_EN, brand: "PiExport Hub • グローバル輸出", heroTitle: "グローバル Pi B2B 輸出マーケットプレイス", tabMarket: "輸出マーケット", tabSeller: "KYC・輸出登録", tabExport: "データ出力", tabRfq: "輸出見積依頼 (RFQ)", exportCsvBtn: "CSV (Excel) 出力", exportJsonBtn: "JSON 出力", quoteBtn: "輸出見積を依頼" }, ko: { ...BASE_EN, brand: "PiExport Hub • 글로벌 수출", heroTitle: "글로벌 Pi B2B 수출 마켓플레이스", tabMarket: "수출 마켓", tabSeller: "KYC 및 수출 등록", tabExport: "수출 데이터 내보내기", tabRfq: "수출 문의 (RFQ)", exportCsvBtn: "CSV (Excel) 내보내기", exportJsonBtn: "JSON 내보내기", quoteBtn: "수출 견적 요청" }, ru: { ...BASE_EN, brand: "PiExport Hub • Глобальный экспорт", heroTitle: "Глобальный B2B маркетплейс экспорта Pi", tabMarket: "Экспорт-маркет", tabSeller: "KYC и реестр экспорта", tabExport: "Экспорт данных", tabRfq: "Запросы экспорта (RFQ)", exportCsvBtn: "Экспорт CSV (Excel)", exportJsonBtn: "Экспорт JSON", quoteBtn: "Запросить экспорт" }, tr: { ...BASE_EN, brand: "PiExport Hub • Global İhracat", heroTitle: "Global Pi B2B İhracat Pazaryeri", tabMarket: "İhracat Pazarı", tabSeller: "KYC ve İhracat Kaydı", tabExport: "İhracat Verisi", tabRfq: "İhracat Talepleri (RFQ)", exportCsvBtn: "CSV (Excel) İndir", exportJsonBtn: "JSON İndir", quoteBtn: "İhracat Teklifi İste" }, bn: { ...BASE_EN, brand: "PiExport Hub • গ্লোবাল এক্সপোর্ট", heroTitle: "গ্লোবাল Pi B2B এক্সপোর্ট মার্কেটপ্লেস", tabMarket: "এক্সপোর্ট মার্কেট", tabSeller: "KYC ও এক্সপোর্ট রেজিস্টার", tabExport: "এক্সপোর্ট ডেটা", tabRfq: "এক্সপোর্ট RFQ", exportCsvBtn: "এক্সপোর্ট CSV (Excel)", exportJsonBtn: "এক্সপোর্ট JSON", quoteBtn: "এক্সপোর্ট কোটেশন চান" }, ta: { ...BASE_EN, brand: "PiExport Hub • குளோபல் ஏற்றுமதி", heroTitle: "உலகளாவிய Pi B2B ஏற்றுமதி சந்தை", tabMarket: "ஏற்றுமதி சந்தை", tabSeller: "KYC & ஏற்றுமதி பதிவு", tabExport: "ஏற்றுமதி தரவு", tabRfq: "ஏற்றுமதி RFQ", exportCsvBtn: "CSV ஏற்றுமதி", exportJsonBtn: "JSON ஏற்றுமதி", quoteBtn: "ஏற்றுமதி விலை கோரு" } };  const STORE_KEY = "piexport_hub_state_v3"; const TIER_FEES = { top: 15, mid: 8, std: 3 }; const TIER_ORDER = { top: 1, mid: 2, std: 3 };  const defaultState = { seller: { company: "Patel Agro Global Export", piUser: "@patel_export", location: "Gujarat, India", kyc: "verified" }, products: [ { id: "p1", productType: "organic peanuts", name: "Organic Peanuts (Export Grade)", category: "Agriculture & Agro Export", price: 1.8, moq: "5 Tons Export", desc: "Sorted, moisture-tested bold peanuts ready for global export.", tier: "top", feePaid: 15, company: "Patel Agro Global Export", piUser: "@patel_export", location: "Gujarat, India", kyc: "verified" }, { id: "p1b", productType: "organic peanuts", name: "Premium Export Bold Peanuts", category: "Agriculture & Agro Export", price: 1.65, moq: "10 Tons Export", desc: "Aflatoxin-checked export peanuts for bulk buyers.", tier: "mid", feePaid: 8, company: "Kutch Global Traders", piUser: "@kutch_export", location: "Kutch, India", kyc: "verified" }, { id: "p2", productType: "cotton yarn", name: "Combed Organic Cotton Yarn 40s", category: "Textiles & Apparel Export", price: 3.2, moq: "500 Kg Export", desc: "Plant-based cotton yarn for international textile export.", tier: "mid", feePaid: 8, company: "Surat Export Looms Ltd", piUser: "@surat_export", location: "Surat, India", kyc: "verified" }, { id: "p2b", productType: "cotton yarn", name: "Ring Spun Cotton Yarn Export", category: "Textiles & Apparel Export", price: 2.95, moq: "1 Ton Export", desc: "Export-grade yarn cones for weaving and knitting.", tier: "std", feePaid: 3, company: "Navsari Textile Export", piUser: "@navsari_exp", location: "Navsari, India", kyc: "verified" }, { id: "p3", productType: "shipping cartons", name: "Corrugated Export Shipping Cartons", category: "Packaging & Raw Materials Export", price: 0.45, moq: "1000 Units Export", desc: "5-ply heavy duty export cartons for global freight.", tier: "std", feePaid: 3, company: "PackPro Global Export", piUser: "@packpro_exp", location: "Ahmedabad, India", kyc: "verified" } ], rfqs: [] };  function loadState() { try { const raw = localStorage.getItem(STORE_KEY); if (!raw) return structuredClone(defaultState); return JSON.parse(raw); } catch { return structuredClone(defaultState); } }  function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }  let state = loadState(); let selectedTier = "top";  function getBrowserLocaleInfo() { const list = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language \vert{}\vert{} "en"]; const primary = String(list[0] \vert{}\vert{} "en"); const code = primary.slice(0, 2).toLowerCase(); return { primary, matchedCode: TRANSLATIONS[code] ? code : "en" }; }  const browserInfo = getBrowserLocaleInfo(); let currentLang = browserInfo.matchedCode;  function getPack(lang) { return TRANSLATIONS[lang] \vert{}\vert{} BASE_EN; }  function populateLanguageSelect() { const sel = document.getElementById("lang-select"); sel.innerHTML = ""; LANGUAGES.forEach(l => { sel.add(new Option(l.label, l.code)); }); if (!LANGUAGES.some(l => l.code === currentLang)) { sel.add(new Option(`${browserInfo.primary} (Browser)`, currentLang));
+        policyBanner: "🚫 कडक एक्सपोर्ट नियम: नॉनवेज, प्राणीजन्य उत्पादने आणि शिकार संबंधित गोष्टी कठोरपणे प्रतिबंधित आहेत.",
+        highLabel: "🏆 लाईव्ह सर्वोच्च Pi लिस्टिंग",
+        statProd: "एक्सपोर्ट प्रॉडक्ट्स",
+        statSell: "KYC एक्सपोर्टर्स",
+        statFee: "एकूण Pi शुल्क",
+        statRfq: "एक्सपोर्ट चौकशी (RFQ)",
+        tabMarket: "एक्सपोर्ट मार्केटप्लेस",
+        tabExport: "एक्सपोर्ट डेटा",
+        tabRfq: "एक्सपोर्ट RFQ",
+        searchPlaceholder: "एक्सपोर्ट प्रॉडक्ट किंवा कंपनी शोधा...",
+        allCat: "सर्व एक्सपोर्ट कॅटेगरी",
+        groupVendors: "एकाच प्रकारच्या प्रॉडक्टचे वेगवेगळे व्हेंडर्स एकत्र दाखवा",
+        vendorGroupPrefix: "समान प्रॉडक्ट • विविध व्हेंडर्स",
+        resultCount: (n) => `${n} एक्सपोर्ट लिस्टिंग`,
+        quoteBtn: "एक्सपोर्ट कोटेशन मागा",
+        deleteBtn: "हटवा"
+      }
+    };
+
+    const STORE_KEY = "piexport_hub_state_v5";
+
+    const defaultState = {
+      seller: {
+        company: "Patel Agro Global Export",
+        piUser: "@patel_export",
+        location: "Gujarat, India",
+        kyc: "verified"
+      },
+      products: [
+        {
+          id: "p1",
+          productType: "organic peanuts",
+          name: "Organic Peanuts (Export Grade)",
+          category: "Agriculture & Agro Export",
+          price: 1.8,
+          moq: "5 Tons Export",
+          desc: "Sorted, moisture-tested bold peanuts ready for global export.",
+          feePaid: 25,
+          company: "Patel Agro Global Export",
+          piUser: "@patel_export",
+          location: "Gujarat, India",
+          kyc: "verified"
+        },
+        {
+          id: "p1b",
+          productType: "organic peanuts",
+          name: "Premium Export Bold Peanuts",
+          category: "Agriculture & Agro Export",
+          price: 1.65,
+          moq: "10 Tons Export",
+          desc: "Aflatoxin-checked export peanuts for bulk buyers.",
+          feePaid: 12,
+          company: "Kutch Global Traders",
+          piUser: "@kutch_export",
+          location: "Kutch, India",
+          kyc: "verified"
+        },
+        {
+          id: "p2",
+          productType: "cotton yarn",
+          name: "Combed Organic Cotton Yarn 40s",
+          category: "Textiles & Apparel Export",
+          price: 3.2,
+          moq: "500 Kg Export",
+          desc: "Plant-based cotton yarn for international textile export.",
+          feePaid: 18,
+          company: "Surat Export Looms Ltd",
+          piUser: "@surat_export",
+          location: "Surat, India",
+          kyc: "verified"
+        },
+        {
+          id: "p2b",
+          productType: "cotton yarn",
+          name: "Ring Spun Cotton Yarn Export",
+          category: "Textiles & Apparel Export",
+          price: 2.95,
+          moq: "1 Ton Export",
+          desc: "Export-grade yarn cones for weaving and knitting.",
+          feePaid: 6,
+          company: "Navsari Textile Export",
+          piUser: "@navsari_exp",
+          location: "Navsari, India",
+          kyc: "verified"
+        },
+        {
+          id: "p3",
+          productType: "shipping cartons",
+          name: "Corrugated Export Shipping Cartons",
+          category: "Packaging & Raw Materials Export",
+          price: 0.45,
+          moq: "1000 Units Export",
+          desc: "5-ply heavy duty export cartons for global freight.",
+          feePaid: 3,
+          company: "PackPro Global Export",
+          piUser: "@packpro_exp",
+          location: "Ahmedabad, India",
+          kyc: "verified"
+        }
+      ],
+      rfqs: []
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return cloneDefault();
+        return JSON.parse(raw);
+      } catch {
+        return cloneDefault();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    let state = loadState();
+
+    function getBrowserLocaleInfo() {
+      const list = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+      const primary = String(list[0] || "en");
+      const code = primary.slice(0, 2).toLowerCase();
+      return { primary, matchedCode: TRANSLATIONS[code] ? code : "en" };
+    }
+
+    const browserInfo = getBrowserLocaleInfo();
+    let currentLang = browserInfo.matchedCode;
+
+    function getPack(lang) {
+      return TRANSLATIONS[lang] || BASE_EN;
+    }
+
+    function populateLanguageSelect() {
+      const sel = document.getElementById("lang-select");
+      sel.innerHTML = "";
+      LANGUAGES.forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l.code;
+        opt.textContent = l.label;
+        sel.appendChild(opt);
+      });
+      if (!LANGUAGES.some(l => l.code === currentLang)) {
+        const opt = document.createElement("option");
+        opt.value = currentLang;
+        opt.textContent = `${browserInfo.primary} (${currentLang.toUpperCase()})`;
+        sel.appendChild(opt);
       }
       sel.value = currentLang;
     }
@@ -955,6 +1214,15 @@
       }
     }
 
+    function openListingWindow() {
+      setErrorBox("");
+      document.getElementById("listing-modal").classList.remove("hidden");
+    }
+
+    function closeListingWindow() {
+      document.getElementById("listing-modal").classList.add("hidden");
+    }
+
     function populateCategorySelects() {
       const prodCat = document.getElementById("prod-category");
       const filterCat = document.getElementById("filter-category");
@@ -965,9 +1233,17 @@
       exportCat.innerHTML = `<option value="ALL">All Export Categories</option>`;
 
       CATEGORIES.forEach(c => {
-        prodCat.add(new Option(c, c));
-        filterCat.add(new Option(c, c));
-        exportCat.add(new Option(c, c));
+        const o1 = document.createElement("option");
+        o1.value = c; o1.textContent = c;
+        prodCat.appendChild(o1);
+
+        const o2 = document.createElement("option");
+        o2.value = c; o2.textContent = c;
+        filterCat.appendChild(o2);
+
+        const o3 = document.createElement("option");
+        o3.value = c; o3.textContent = c;
+        exportCat.appendChild(o3);
       });
     }
 
@@ -976,14 +1252,99 @@
       const t = getPack(lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = ["ar", "ur", "fa"].includes(lang) ? "rtl" : "ltr";
-      document.getElementById("lang-select").value = lang;
+
+      const sel = document.getElementById("lang-select");
+      if (sel) sel.value = lang;
 
       document.getElementById("t-brand").textContent = t.brand;
       document.getElementById("status-badge").textContent = t.liveBadge;
+      document.getElementById("btn-open-listing-window").textContent = t.listingBtn;
+      document.getElementById("btn-hero-listing-window").textContent = t.listingBtn;
+
       document.getElementById("t-hero-title").textContent = t.heroTitle;
       document.getElementById("t-hero-sub").textContent = t.heroSub;
-      document.getElementById("t-locale-info").textContent = `${t.localePrefix}:${browserInfo.primary} • Active: ${lang.toUpperCase()}`; document.getElementById("t-policy-banner").textContent = t.policyBanner;  document.getElementById("t-stat-prod").textContent = t.statProd; document.getElementById("t-stat-sell").textContent = t.statSell; document.getElementById("t-stat-fee").textContent = t.statFee; document.getElementById("t-stat-rfq").textContent = t.statRfq;  document.getElementById("t-tab-market").textContent = t.tabMarket; document.getElementById("t-tab-seller").textContent = t.tabSeller; document.getElementById("t-tab-export").textContent = t.tabExport; document.getElementById("t-tab-rfq").textContent = t.tabRfq;  document.getElementById("search-input").placeholder = t.searchPlaceholder; document.getElementById("filter-category").options[0].text = t.allCat; document.getElementById("export-category").options[0].text = t.allCat; document.getElementById("filter-tier").options[0].text = t.allTier; document.getElementById("t-group-vendors").textContent = t.groupVendors;  document.getElementById("t-kyc-title").textContent = t.kycTitle; document.getElementById("t-lbl-company").textContent = t.lblCompany; document.getElementById("t-lbl-piuser").textContent = t.lblPiUser; document.getElementById("t-lbl-city").textContent = t.lblCity; document.getElementById("t-lbl-kyc").textContent = t.lblKyc; document.getElementById("t-kyc-ver").textContent = t.kycVer; document.getElementById("t-kyc-pen").textContent = t.kycPen; document.getElementById("btn-save-seller").textContent = t.saveKycBtn;  document.getElementById("t-add-title").textContent = t.addTitle; document.getElementById("t-tier-note").textContent = t.tierNote; document.getElementById("t-tier-top-lbl").textContent = t.tierTopLbl; document.getElementById("t-tier-top-desc").textContent = t.tierTopDesc; document.getElementById("t-tier-mid-lbl").textContent = t.tierMidLbl; document.getElementById("t-tier-mid-desc").textContent = t.tierMidDesc; document.getElementById("t-tier-std-lbl").textContent = t.tierStdLbl; document.getElementById("t-tier-std-desc").textContent = t.tierStdDesc;  document.getElementById("t-lbl-pname").textContent = t.lblPname; document.getElementById("t-lbl-pcat").textContent = t.lblPcat; document.getElementById("t-lbl-pprice").textContent = t.lblPprice; document.getElementById("t-lbl-pmoq").textContent = t.lblPmoq; document.getElementById("t-lbl-pdesc").textContent = t.lblPdesc; document.getElementById("btn-submit-prod").textContent = t.submitProdBtn(TIER_FEES[selectedTier]);  document.getElementById("t-exp-title").textContent = t.expTitle; document.getElementById("t-exp-sub").textContent = t.expSub; document.getElementById("t-lbl-expcat").textContent = t.lblExpCat; document.getElementById("btn-export-csv").textContent = t.exportCsvBtn; document.getElementById("btn-export-json").textContent = t.exportJsonBtn;  document.getElementById("t-rfq-title").textContent = t.rfqTitle; document.getElementById("t-footer").textContent = t.footer;  renderProducts(); renderRfqs(); }  function updateStats() { document.getElementById("stat-products").textContent = state.products.length; const uniqueSellers = new Set(state.products.filter(p => p.kyc === "verified").map(p => p.company)); document.getElementById("stat-sellers").textContent = uniqueSellers.size; const totalFees = state.products.reduce((s, p) => s + Number(p.feePaid \vert{}\vert{} 0), 0); document.getElementById("stat-fees").textContent = `${totalFees} π`;
+      document.getElementById("t-locale-info").textContent = `${t.localePrefix}: ${browserInfo.primary} • Active: ${lang.toUpperCase()}`;
+      document.getElementById("t-policy-banner").textContent = t.policyBanner;
+      document.getElementById("t-high-label").textContent = t.highLabel;
+
+      document.getElementById("t-stat-prod").textContent = t.statProd;
+      document.getElementById("t-stat-sell").textContent = t.statSell;
+      document.getElementById("t-stat-fee").textContent = t.statFee;
+      document.getElementById("t-stat-rfq").textContent = t.statRfq;
+
+      document.getElementById("t-tab-market").textContent = t.tabMarket;
+      document.getElementById("t-tab-export").textContent = t.tabExport;
+      document.getElementById("t-tab-rfq").textContent = t.tabRfq;
+
+      document.getElementById("search-input").placeholder = t.searchPlaceholder;
+      document.getElementById("filter-category").options[0].text = t.allCat;
+      document.getElementById("export-category").options[0].text = t.allCat;
+      document.getElementById("filter-sort").options[0].text = t.sortDesc;
+      document.getElementById("filter-sort").options[1].text = t.sortAsc;
+      document.getElementById("t-group-vendors").textContent = t.groupVendors;
+
+      document.getElementById("t-win-title").textContent = t.winTitle;
+      document.getElementById("t-win-sub").textContent = t.winSub;
+      document.getElementById("t-kyc-title").textContent = t.kycTitle;
+      document.getElementById("t-lbl-company").textContent = t.lblCompany;
+      document.getElementById("t-lbl-piuser").textContent = t.lblPiUser;
+      document.getElementById("t-lbl-city").textContent = t.lblCity;
+      document.getElementById("t-lbl-kyc").textContent = t.lblKyc;
+      document.getElementById("t-kyc-ver").textContent = t.kycVer;
+      document.getElementById("t-kyc-pen").textContent = t.kycPen;
+      document.getElementById("btn-save-seller").textContent = t.saveKycBtn;
+
+      document.getElementById("t-add-title").textContent = t.addTitle;
+      document.getElementById("t-lbl-fee").textContent = t.lblFee;
+      document.getElementById("t-lbl-pcat").textContent = t.lblPcat;
+      document.getElementById("t-lbl-pname").textContent = t.lblPname;
+      document.getElementById("t-lbl-pprice").textContent = t.lblPprice;
+      document.getElementById("t-lbl-pmoq").textContent = t.lblPmoq;
+      document.getElementById("t-lbl-pdesc").textContent = t.lblPdesc;
+
+      const currentFee = Number(document.getElementById("prod-fee").value || 25);
+      document.getElementById("btn-submit-prod").textContent = t.submitProdBtn(currentFee);
+
+      document.getElementById("t-exp-title").textContent = t.expTitle;
+      document.getElementById("t-exp-sub").textContent = t.expSub;
+      document.getElementById("t-lbl-expcat").textContent = t.lblExpCat;
+      document.getElementById("btn-export-csv").textContent = t.exportCsvBtn;
+      document.getElementById("btn-export-json").textContent = t.exportJsonBtn;
+
+      document.getElementById("t-rfq-title").textContent = t.rfqTitle;
+      document.getElementById("t-footer").textContent = t.footer;
+
+      updateStats();
+      renderProducts();
+      renderRfqs();
+    }
+
+    function getSortedByFee(items, asc = false) {
+      return [...items].sort((a, b) => {
+        const fa = Number(a.feePaid || 0);
+        const fb = Number(b.feePaid || 0);
+        return asc ? fa - fb : fb - fa;
+      });
+    }
+
+    function updateStats() {
+      const t = getPack(currentLang);
+      document.getElementById("stat-products").textContent = state.products.length;
+      const uniqueSellers = new Set(state.products.filter(p => p.kyc === "verified").map(p => p.company));
+      document.getElementById("stat-sellers").textContent = uniqueSellers.size;
+      const totalFees = state.products.reduce((s, p) => s + Number(p.feePaid || 0), 0);
+      document.getElementById("stat-fees").textContent = `${totalFees} π`;
       document.getElementById("stat-rfq").textContent = state.rfqs.length;
+
+      const topSorted = getSortedByFee(state.products, false);
+      if (topSorted.length) {
+        const topItem = topSorted[0];
+        document.getElementById("t-high-detail").textContent = t.highDetail(topItem);
+        document.getElementById("t-high-amount").textContent = `${Number(topItem.feePaid || 0)} π`;
+      } else {
+        document.getElementById("t-high-detail").textContent = t.noHighListing;
+        document.getElementById("t-high-amount").textContent = `0 π`;
+      }
     }
 
     function deriveProductTypeKey(prod) {
@@ -998,16 +1359,14 @@
       return cleaned || String(prod.category || "general").toLowerCase();
     }
 
-    function createProductCardElement(p, t) {
-      const badgeCls = p.tier === "top" ? "badge-tier-top" : p.tier === "mid" ? "badge-tier-mid" : "badge-tier-std";
-      const tierLabel = p.tier === "top" ? t.tierTopLbl : p.tier === "mid" ? t.tierMidLbl : t.tierStdLbl;
-
+    function createProductCardElement(p, rankNumber, t) {
+      const isTop = rankNumber === 1;
       const card = document.createElement("div");
-      card.className = "product-card" + (p.tier === "top" ? " tier-top" : "");
+      card.className = "product-card" + (isTop ? " rank-1" : "");
       card.innerHTML = `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="badge ${badgeCls}">${escapeHtml(tierLabel)} •${p.feePaid} π</span>
+            <span class="badge ${isTop ? "badge-rank-top" : "badge-rank-std"}">#${rankNumber} • ${Number(p.feePaid || 0)} π</span>
             <span class="badge badge-kyc">${p.kyc === "verified" ? "✅ KYC" : "⏳ Pending"}</span>
           </div>
           <div class="product-title">${escapeHtml(p.name)}</div>
@@ -1033,12 +1392,11 @@
       const t = getPack(currentLang);
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const cat = document.getElementById("filter-category").value;
-      const tier = document.getElementById("filter-tier").value;
+      const asc = document.getElementById("filter-sort").value === "pi_asc";
       const groupByType = document.getElementById("group-vendors-toggle").checked;
 
-      const list = state.products
+      const filtered = state.products
         .filter(p => cat === "ALL" || p.category === cat)
-        .filter(p => tier === "ALL" || p.tier === tier)
         .filter(p =>
           !q ||
           p.name.toLowerCase().includes(q) ||
@@ -1046,9 +1404,9 @@
           p.company.toLowerCase().includes(q) ||
           p.category.toLowerCase().includes(q) ||
           (p.desc || "").toLowerCase().includes(q)
-        )
-        .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier]);
+        );
 
+      const list = getSortedByFee(filtered, asc);
       document.getElementById("t-result-count").textContent = t.resultCount(list.length);
 
       const container = document.getElementById("product-list");
@@ -1067,7 +1425,14 @@
           groups.get(key).push(p);
         });
 
-        groups.forEach((items, key) => {
+        const sortedGroups = [...groups.entries()].sort((a, b) => {
+          const topA = Math.max(...a[1].map(x => Number(x.feePaid || 0)));
+          const topB = Math.max(...b[1].map(x => Number(x.feePaid || 0)));
+          return asc ? topA - topB : topB - topA;
+        });
+
+        let runningRank = 1;
+        sortedGroups.forEach(([key, items]) => {
           const groupBox = document.createElement("div");
           groupBox.className = "vendor-group";
 
@@ -1075,13 +1440,15 @@
           const header = document.createElement("div");
           header.className = "vendor-group-header";
           header.innerHTML = `
-            <div class="vendor-group-title">${escapeHtml(t.vendorGroupPrefix)}:${escapeHtml(key.toUpperCase())}</div>
-            <span class="badge badge-kyc">${vendorsCount} Vendor(s) •${items.length} Listing(s)</span>
+            <div class="vendor-group-title">${escapeHtml(t.vendorGroupPrefix)}: ${escapeHtml(key.toUpperCase())}</div>
+            <span class="badge badge-kyc">${vendorsCount} Vendor(s) • ${items.length} Listing(s)</span>
           `;
 
           const grid = document.createElement("div");
           grid.className = "product-grid";
-          items.forEach(p => grid.appendChild(createProductCardElement(p, t)));
+          getSortedByFee(items, asc).forEach(p => {
+            grid.appendChild(createProductCardElement(p, runningRank++, t));
+          });
 
           groupBox.appendChild(header);
           groupBox.appendChild(grid);
@@ -1090,7 +1457,7 @@
       } else {
         const grid = document.createElement("div");
         grid.className = "product-grid";
-        list.forEach(p => grid.appendChild(createProductCardElement(p, t)));
+        list.forEach((p, idx) => grid.appendChild(createProductCardElement(p, idx + 1, t)));
         container.appendChild(grid);
       }
 
@@ -1128,7 +1495,13 @@
       const box = document.getElementById("rfq-list");
       box.innerHTML = "";
       if (!state.rfqs.length) {
-        box.innerHTML = `<div style="color:var(--muted);font-size:0.88rem;">${escapeHtml(t.noRfq)}</div>`; return; } state.rfqs.forEach(r => { const div = document.createElement("div"); div.style.cssText = "background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;"; div.innerHTML = `<strong>${escapeHtml(r.product)}</strong> <span style="color:var(--muted);font-size:0.82rem;">(${escapeHtml(r.category)})</span><div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">${escapeHtml(r.company)} •${escapeHtml(r.date)}</div>`;
+        box.innerHTML = `<div style="color:var(--muted);font-size:0.88rem;">${escapeHtml(t.noRfq)}</div>`;
+        return;
+      }
+      state.rfqs.forEach(r => {
+        const div = document.createElement("div");
+        div.style.cssText = "background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;";
+        div.innerHTML = `<strong>${escapeHtml(r.product)}</strong> <span style="color:var(--muted);font-size:0.82rem;">(${escapeHtml(r.category)})</span><div style="font-size:0.8rem;color:var(--muted);margin-top:3px;">${escapeHtml(r.company)} • ${escapeHtml(r.date)}</div>`;
         box.appendChild(div);
       });
     }
@@ -1156,26 +1529,42 @@
       URL.revokeObjectURL(url);
     }
 
+    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        ["market", "seller", "export", "rfq"].forEach(id => {
+        ["market", "export", "rfq"].forEach(id => {
           document.getElementById("tab-" + id).classList.toggle("hidden", id !== btn.dataset.tab);
         });
       };
     });
 
-    document.querySelectorAll(".tier-card").forEach(card => {
-      card.onclick = () => {
-        document.querySelectorAll(".tier-card").forEach(c => c.classList.remove("selected"));
-        card.classList.add("selected");
-        selectedTier = card.dataset.tier;
-        const t = getPack(currentLang);
-        document.getElementById("btn-submit-prod").textContent = t.submitProdBtn(TIER_FEES[selectedTier]);
+    // Separate window open/close
+    document.getElementById("btn-open-listing-window").onclick = openListingWindow;
+    document.getElementById("btn-hero-listing-window").onclick = openListingWindow;
+    document.getElementById("btn-close-listing-window").onclick = closeListingWindow;
+    document.getElementById("listing-modal").addEventListener("click", (e) => {
+      if (e.target.id === "listing-modal") closeListingWindow();
+    });
+
+    // Fee preset chips & live button label
+    document.querySelectorAll(".preset-chip").forEach(chip => {
+      chip.onclick = () => {
+        document.querySelectorAll(".preset-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        const val = Number(chip.dataset.fee);
+        document.getElementById("prod-fee").value = val;
+        document.getElementById("btn-submit-prod").textContent = getPack(currentLang).submitProdBtn(val);
       };
     });
 
+    document.getElementById("prod-fee").oninput = (e) => {
+      const val = Number(e.target.value || 0);
+      document.getElementById("btn-submit-prod").textContent = getPack(currentLang).submitProdBtn(val);
+    };
+
+    // Save Seller KYC
     document.getElementById("btn-save-seller").onclick = () => {
       state.seller = {
         company: document.getElementById("seller-company").value.trim() || "Verified Exporter",
@@ -1187,6 +1576,7 @@
       showToast("Exporter KYC profile saved!");
     };
 
+    // Add Export Product
     document.getElementById("product-form").onsubmit = (e) => {
       e.preventDefault();
       setErrorBox("");
@@ -1201,8 +1591,9 @@
       const category = document.getElementById("prod-category").value;
       const moq = document.getElementById("prod-moq").value.trim();
       const desc = document.getElementById("prod-desc").value.trim();
+      const fee = Math.max(0.1, Number(document.getElementById("prod-fee").value || 0));
 
-      const blockedTerm = findBlockedItem(`${name}${category} ${moq}${desc}`);
+      const blockedTerm = findBlockedItem(`${name} ${category} ${moq} ${desc}`);
       if (blockedTerm) {
         const errMsg = t.blockedError(blockedTerm);
         setErrorBox(errMsg);
@@ -1210,7 +1601,6 @@
         return;
       }
 
-      const fee = TIER_FEES[selectedTier];
       const prod = {
         id: "p" + Date.now(),
         productType: deriveProductTypeKey({ name, category }),
@@ -1219,27 +1609,61 @@
         price: Number(document.getElementById("prod-price").value),
         moq,
         desc,
-        tier: selectedTier,
         feePaid: fee,
         company: state.seller.company,
         piUser: state.seller.piUser,
         location: state.seller.location,
         kyc: state.seller.kyc
       };
+
       state.products.unshift(prod);
       saveState();
       updateStats();
       renderProducts();
       e.target.reset();
-      showToast(`✅ Export listed! Demo Pi fee: ${fee} π`); };  document.getElementById("btn-export-csv").onclick = () => { const cat = document.getElementById("export-category").value; const rows = state.products.filter(p => (cat === "ALL" \vert{}\vert{} p.category === cat) && !findBlockedItem(`${p.name} ${p.desc}${p.moq}`));
-      const header = ["Export_Name", "Export_Category", "Price_Pi", "Export_MOQ", "Tier", "FeePaid_Pi", "Exporter_Company", "PiUser", "Location", "KYC"];
+      document.getElementById("prod-fee").value = 25;
+      document.getElementById("btn-submit-prod").textContent = t.submitProdBtn(25);
+      closeListingWindow();
+      showToast(`✅ Ranked by ${fee} π! Marketplace updated.`);
+    };
+
+    // Exports
+    document.getElementById("btn-export-csv").onclick = () => {
+      const cat = document.getElementById("export-category").value;
+      const rows = getSortedByFee(
+        state.products.filter(p => (cat === "ALL" || p.category === cat) && !findBlockedItem(`${p.name} ${p.desc} ${p.moq}`)),
+        false
+      );
+      const header = ["Rank", "FeePaid_Pi", "Export_Name", "Export_Category", "Price_Pi", "Export_MOQ", "Exporter_Company", "PiUser", "Location", "KYC"];
       const csv = [
         header.join(","),
-        ...rows.map(r => [r.name, r.category, r.price, r.moq, r.tier, r.feePaid, r.company, r.piUser, r.location, r.kyc]
-          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")) ].join("\n"); downloadFile(csv, `piexport_${cat.replace(/\W+/g, "_")}.csv`, "text/csv;charset=utf-8;");
+        ...rows.map((r, i) => [i + 1, r.feePaid, r.name, r.category, r.price, r.moq, r.company, r.piUser, r.location, r.kyc]
+          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      downloadFile(csv, `piexport_${cat.replace(/\W+/g, "_")}.csv`, "text/csv;charset=utf-8;");
       showToast("Export CSV downloaded!");
     };
 
     document.getElementById("btn-export-json").onclick = () => {
       const cat = document.getElementById("export-category").value;
-      const rows = state.products.filter(p => (cat === "ALL" || p.category === cat) && !findBlockedItem(`${p.name}${p.desc} ${p.moq}`)); downloadFile(JSON.stringify(rows, null, 2), `piexport_${cat
+      const rows = getSortedByFee(
+        state.products.filter(p => (cat === "ALL" || p.category === cat) && !findBlockedItem(`${p.name} ${p.desc} ${p.moq}`)),
+        false
+      );
+      downloadFile(JSON.stringify(rows, null, 2), `piexport_${cat.replace(/\W+/g, "_")}.json`, "application/json");
+      showToast("Export JSON downloaded!");
+    };
+
+    document.getElementById("search-input").oninput = renderProducts;
+    document.getElementById("filter-category").onchange = renderProducts;
+    document.getElementById("filter-sort").onchange = renderProducts;
+    document.getElementById("group-vendors-toggle").onchange = renderProducts;
+    document.getElementById("lang-select").onchange = (e) => applyLanguage(e.target.value);
+
+    populateCategorySelects();
+    populateLanguageSelect();
+    loadSellerForm();
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
