@@ -3,44 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prathmesh App</title>
+  <title>मेरा वेब ऐप — टास्क और नोट्स</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #facc15;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 20px;
-      text-align: center;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .card {
-      background: #1e293b;
-      padding: 28px;
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
       border-radius: 14px;
-      max-width: 420px;
-      width: 100%;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
     }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
     h1 {
-      margin-top: 0;
-      font-size: 24px;
-      color: #fbbf24;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: var(--accent);
     }
+
+    h2 {
+      font-size: 1.05rem;
+    }
+
     p {
-      color: #cbd5e1;
-      line-height: 1.5;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      padding: 7px 10px;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    li {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .item-text {
+      word-break: break-word;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 6px 0;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>मेरा ऐप लाइव है</h1>
-    <p>GitHub Pages पर <strong>index.html</strong> सफलतापूर्वक जुड़ गई है। अब आप यहाँ अपने ऐप का आगे का डिज़ाइन और फ़ीचर जोड़ सकते हैं।</p>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">मेरा वेब ऐप</div>
+      <div class="badge">● लाइव</div>
+    </div>
+
+    <div class="card">
+      <h1>टास्क और नोट्स वर्कस्पेस</h1>
+      <p>यहाँ अपने काम या नोट्स जोड़ें। जो भी आइटम आप जोड़ेंगे, वह आपके ब्राउज़र के लोकल स्टोरेज में अपने आप सेव रहेगा।</p>
+    </div>
+
+    <div class="card">
+      <div class="list-header">
+        <h2>मेरी सूची</h2>
+        <button class="btn-clear" id="clear-btn" type="button">सब हटाएं</button>
+      </div>
+      <p>नया नोट या टास्क लिखकर "जोड़ें" दबाएं।</p>
+
+      <form class="row" id="task-form">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="यहाँ कुछ लिखें..."
+          required
+        />
+        <button class="btn-add" type="submit">जोड़ें</button>
+      </form>
+
+      <ul id="task-list"></ul>
+    </div>
   </div>
+
+  <script>
+    const STORAGE_KEY = "github_pages_tasks_notes_v1";
+    const taskForm = document.getElementById("task-form");
+    const taskInput = document.getElementById("task-input");
+    const taskList = document.getElementById("task-list");
+    const clearBtn = document.getElementById("clear-btn");
+
+    function getTasks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setTasks(tasks) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function render() {
+      const tasks = getTasks();
+      taskList.innerHTML = "";
+
+      if (!tasks.length) {
+        taskList.innerHTML = '<div class="empty">अभी कोई आइटम नहीं है।</div>';
+        return;
+      }
+
+      tasks.forEach((task, idx) => {
+        const li = document.createElement("li");
+
+        const span = document.createElement("span");
+        span.className = "item-text" + (task.done ? " done" : "");
+        span.textContent = task.text;
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "mini-btn";
+        toggleBtn.textContent = task.done ? "वापस" : "पूरा";
+        toggleBtn.onclick = () => {
+          const updated = getTasks();
+          updated[idx].done = !updated[idx].done;
+          setTasks(updated);
+          render();
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn";
+        delBtn.textContent = "हटाएं";
+        delBtn.onclick = () => {
+          const updated = getTasks().filter((_, i) => i !== idx);
+          setTasks(updated);
+          render();
+        };
+
+        actions.appendChild(toggleBtn);
+        actions.appendChild(delBtn);
+
+        li.appendChild(span);
+        li.appendChild(actions);
+        taskList.appendChild(li);
+      });
+    }
+
+    taskForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = taskInput.value.trim();
+      if (!text) return;
+
+      const tasks = getTasks();
+      tasks.unshift({ text, done: false });
+      setTasks(tasks);
+      taskInput.value = "";
+      render();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>
-￼Enter
